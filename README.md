@@ -1,5 +1,7 @@
 # Story Snith AI
 
+Live site: https://storysnith-ai.netlify.app/
+
 Animated teaching stories for children, told with music and narration in English, Telugu and Hindi. Static site: no build step.
 
 ## Files
