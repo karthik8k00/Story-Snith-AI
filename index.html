@@ -1,0 +1,2049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story Snith AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn any lesson into a short animated story with narration and music, in English, Telugu and Hindi.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#EEF2F6;color:#0A1128;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif}
+a{color:inherit}
+.disp{font-family:Syne,'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif}
+.btn-acc:hover{background:#FF8F3D !important;box-shadow:0 0 0 4px rgba(255,122,26,0.25)}
+.btn-ink:hover{background:#1B2547 !important}
+.btn-out:hover{background:#0A1128 !important;color:#FFFFFF !important}
+.chip:hover{border-color:#0A1128 !important}
+.nav-a:hover{text-decoration:underline;text-underline-offset:5px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #FF7A1A;outline-offset:3px}
+.fld{box-sizing:border-box;width:100%;padding:11px 13px;border:1px solid #B9C4D6;background:#FFFFFF;color:#0A1128;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:16px;border-radius:6px}
+@keyframes wave{0%,100%{transform:scaleY(0.35)}50%{transform:scaleY(1)}}
+.bar{animation:wave 1.2s ease-in-out infinite;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:0.35}50%{opacity:1}}
+.dot{animation:pulse 2.2s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.sweep{animation:sweep 1.3s linear infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.035)}}
+@keyframes headbob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-3%) rotate(1.4deg)}}
+@keyframes hopB{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-14%) rotate(-3deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(-14%) rotate(3deg)}}
+@keyframes hopC{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-14%) rotate(-3deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(-14%) rotate(3deg)}}
+@keyframes bub{0%{transform:translate(-50%,6px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1);opacity:1}85%{transform:translate(-50%,0) scale(1);opacity:1}100%{transform:translate(-50%,-4px) scale(.95);opacity:0}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-7%) rotate(-2.2deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(-7%) rotate(2.2deg)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(0.08)}}
+@keyframes talk{0%,100%{transform:scaleY(0.4)}30%{transform:scaleY(1.6)}60%{transform:scaleY(0.7)}80%{transform:scaleY(1.2)}}
+@keyframes wag{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(26deg)}}
+@keyframes cloud{from{transform:translateX(-130%)}to{transform:translateX(480%)}}
+@keyframes twinkle{0%,100%{opacity:0.25;transform:scale(0.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}15%{opacity:0.9}50%{transform:translate(18px,-22px);opacity:0.3}85%{opacity:0.9}100%{transform:translate(-6px,-40px);opacity:0}}
+@keyframes sunpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes armL{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-28deg)}}
+@keyframes armR{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(28deg)}}
+@keyframes gesture{0%,100%{transform:rotate(-6deg)}30%{transform:rotate(-58deg)}60%{transform:rotate(-22deg)}}
+@keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@keyframes popin{0%{transform:translateY(45%) scale(0.55);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes mote{0%{transform:translateY(0);opacity:0}20%{opacity:0.85}100%{transform:translateY(-110px);opacity:0}}
+.f-head{animation:headbob 5.5s ease-in-out infinite;transform-origin:50% 100%}
+.f-eye{animation:blink 4.6s infinite;transform-origin:50% 50%}
+.f-tail{animation:wag 0.5s ease-in-out infinite}
+.cloud{animation:cloud linear infinite}
+.star{animation:twinkle ease-in-out infinite}
+.fly{animation:fly ease-in-out infinite}
+.sunp{animation:sunpulse 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.bar,.dot,.sweep,.f-head,.f-eye,.f-tail,.cloud,.star,.fly,.sunp,[data-anim]{animation:none !important}}
+</style>
+</helmet>
+
+<div id="top" style="background:#EEF2F6;color:#0A1128;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:17px;line-height:1.55">
+
+<section style="background-color:#EEF2F6;background-image:linear-gradient(#DCE3EC 1px,transparent 1px),linear-gradient(90deg,#DCE3EC 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px;border-bottom:1px solid #CBD4E1">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;max-width:1280px;margin:0 auto;padding:20px clamp(20px,4vw,48px)">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#0A1128"/><path d="M6 20L14 6l8 14z" fill="#FF7A1A"/><circle cx="14" cy="17" r="2.4" fill="#0A1128"/></svg>
+<span class="disp" style="font-size:20px;font-weight:700;letter-spacing:-0.01em">Story Snith AI</span>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;font-size:15px;font-weight:500">
+<a class="nav-a" href="#studio" style="text-decoration:none">Studio</a>
+<a class="nav-a" href="#who" style="text-decoration:none">Who it’s for</a>
+<a class="nav-a" href="#family" style="text-decoration:none">Family</a>
+<a class="nav-a" href="#stories" style="text-decoration:none">Stories</a>
+<a class="nav-a" href="#how" style="text-decoration:none">How it works</a>
+<a class="nav-a" href="#features" style="text-decoration:none">Features</a>
+<a class="btn-acc" href="#studio" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:#FF7A1A;color:#0A1128;text-decoration:none;border-radius:6px;font-weight:700">Create a Story</a>
+</nav>
+</header>
+
+<div style="max-width:1280px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(20px,4vw,48px) clamp(32px,5vw,56px)">
+<h1 class="disp" style="margin:0;max-width:13em;font-weight:800;font-size:clamp(40px,6.4vw,92px);line-height:0.98;letter-spacing:-0.025em;text-wrap:balance">Every lesson, told as a story they ask to hear again.</h1>
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px">
+<p style="margin:0;flex:1 1 420px;max-width:34em;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#34405E">Write what you want your child to learn. Add the people they love, with their permission. Story Snith AI writes the script, draws the scenes and reads it aloud. You approve every line.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px 16px">
+<a class="btn-acc" href="#studio" style="display:inline-flex;align-items:center;min-height:54px;padding:0 30px;background:#FF7A1A;color:#0A1128;text-decoration:none;border-radius:6px;font-weight:700;font-size:17px">Create a Story</a>
+<a class="btn-out" href="#stories" style="display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border:1.5px solid #0A1128;color:#0A1128;text-decoration:none;border-radius:6px;font-weight:700;font-size:17px">
+<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>
+Watch Examples</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="studio" style="max-width:1280px;margin:0 auto;padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px) clamp(64px,9vw,112px)">
+<div style="background:#FFFFFF;border:1px solid #B9C4D6;border-radius:10px;box-shadow:0 40px 70px -40px rgba(10,17,40,0.45);overflow:hidden">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 20px;border-bottom:1px solid #D3DBE7;background:#F7F9FC">
+<p class="disp" style="margin:0;font-weight:700;font-size:17px">Story Studio</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px">
+<span style="color:#5B6784">Preview is simulated</span>
+<span style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:{{pillBg}};color:{{pillFg}};font-weight:600">
+<span class="dot" style="width:8px;height:8px;border-radius:50%;background:{{pillDot}}"></span>{{statusLabel}}</span>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap">
+
+<div style="flex:0 1 340px;min-width:0;width:100%;box-sizing:border-box;padding:22px;border-right:1px solid #D3DBE7;display:flex;flex-direction:column;gap:22px">
+<div>
+<label for="prompt" style="display:block;margin-bottom:6px;font-size:14px;font-weight:700">Your idea</label>
+<textarea id="prompt" class="fld" rows="3" value="{{prompt}}" onChange="{{setPrompt}}" style="resize:vertical"></textarea>
+</div>
+<div>
+<label for="childname" style="display:block;margin-bottom:6px;font-size:14px;font-weight:700">Child’s name</label>
+<input id="childname" class="fld" type="text" value="{{child}}" onChange="{{setChild}}" autocomplete="off">
+</div>
+<div>
+<p style="margin:0 0 10px;font-size:14px;font-weight:700">Story language</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{langChips}}" as="g" hint-placeholder-count="3">
+<button type="button" class="chip" aria-pressed="{{ g.active }}" onClick="{{ g.pick }}" style="min-height:42px;padding:0 16px;border:1.5px solid {{g.border}};background:{{g.bg}};color:{{g.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{g.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{ showGender }}" hint-placeholder-val="{{ false }}">
+<p style="margin:14px 0 8px;font-size:13px;color:#5B6784">Hindi and Telugu verbs change with the child, so choose one.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{genderChips}}" as="n" hint-placeholder-count="2">
+<button type="button" class="chip" aria-pressed="{{ n.active }}" onClick="{{ n.pick }}" style="min-height:42px;padding:0 16px;border:1.5px solid {{n.border}};background:{{n.bg}};color:{{n.fg}};border-radius:6px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{n.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div>
+<p style="margin:0 0 4px;font-size:14px;font-weight:700">Who else is in the story?</p>
+<p style="margin:0 0 10px;font-size:13px;color:#5B6784">People appear only after they have said yes. Manage that in Family.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{relChips}}" as="r" hint-placeholder-count="4">
+<button type="button" class="chip" aria-pressed="{{ r.active }}" onClick="{{ r.pick }}" style="min-height:42px;padding:0 14px;border:1.5px {{r.line}} {{r.border}};background:{{r.bg}};color:{{r.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<p style="margin:0 0 10px;font-size:14px;font-weight:700">What should it teach?</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{lessonChips}}" as="l" hint-placeholder-count="5">
+<button type="button" class="chip" aria-pressed="{{ l.active }}" onClick="{{ l.pick }}" style="min-height:42px;padding:0 14px;border:1.5px solid {{l.border}};background:{{l.bg}};color:{{l.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{l.label}}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<label for="agerange" style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;font-weight:700"><span>Child’s age</span><span>{{ageVal}}</span></label>
+<input id="agerange" type="range" min="3" max="9" step="1" value="{{age}}" onChange="{{setAge}}" style="width:100%;accent-color:#FF7A1A">
+</div>
+<div>
+<p style="margin:0 0 10px;font-size:14px;font-weight:700">Story length</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{lenChips}}" as="n" hint-placeholder-count="3">
+<button type="button" class="chip" aria-pressed="{{ n.active }}" onClick="{{ n.pick }}" style="min-height:42px;padding:0 16px;border:1.5px solid {{n.border}};background:{{n.bg}};color:{{n.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{n.label}}</button>
+</sc-for>
+</div>
+</div>
+<button type="button" class="btn-acc" onClick="{{ generate }}" style="min-height:52px;width:100%;background:{{genBg}};color:#0A1128;border:0;border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:17px;font-weight:700;cursor:pointer">{{genLabel}}</button>
+</div>
+
+<div style="flex:1 1 460px;min-width:0;box-sizing:border-box;padding:22px;border-right:1px solid #D3DBE7">
+<div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:{{stageBg}};border:1px solid #0A1128">
+<div style="position:absolute;inset:0;transform-origin:50% 100%;transform:{{camT}};transition:transform 3.2s cubic-bezier(0.35,0.1,0.25,1)">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="18">
+<span class="star" style="{{s.st}}"></span>
+</sc-for>
+<div class="sunp" style="position:absolute;{{sunStyle}}"></div>
+<sc-for list="{{clouds}}" as="cl" hint-placeholder-count="3">
+<div class="cloud" style="{{cl.st}}"></div>
+</sc-for>
+<div style="{{hillStyle}}"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:20%;background:{{groundBg}}"></div>
+<sc-for list="{{props}}" as="p" hint-placeholder-count="12">
+<div data-anim="1" style="{{p.st}}"><sc-for list="{{p.kids}}" as="q" hint-placeholder-count="2"><span data-anim="1" style="{{q.st}}"></span></sc-for></div>
+</sc-for>
+<sc-for list="{{flies}}" as="fl" hint-placeholder-count="7">
+<span class="fly" style="{{fl.st}}"></span>
+</sc-for>
+<sc-for list="{{figs}}" as="f" hint-placeholder-count="2">
+<div role="button" tabindex="0" aria-label="{{f.aria}}" onClick="{{ f.tap }}" onKeyDown="{{ f.key }}" style="{{f.wrap}}"><span style="{{f.bubble}}">{{f.say}}</span><div style="{{f.shadow}}"></div><div data-anim="1" style="{{f.inner}}"><div style="{{f.body}}"></div><span data-anim="1" style="{{f.armL}}"></span><span data-anim="1" style="{{f.armR}}"></span><div class="f-head" style="{{f.head}}"><span class="f-eye" style="{{f.eyeL}}"></span><span class="f-eye" style="{{f.eyeR}}"></span><span data-anim="1" style="{{f.mouth}}"></span></div><span class="f-tail" style="{{f.tail}}"></span></div><span style="{{f.tag}}">{{f.name}}</span></div>
+</sc-for>
+<sc-for list="{{fprops}}" as="p" hint-placeholder-count="6">
+<div data-anim="1" style="{{p.st}}"><sc-for list="{{p.kids}}" as="q" hint-placeholder-count="2"><span data-anim="1" style="{{q.st}}"></span></sc-for></div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="{{tintStyle}}"></div>
+<div aria-hidden="true" style="{{bedStyle}}"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(10,17,40,0) 58%,rgba(10,17,40,0.3) 100%)"></div>
+<sc-if value="{{ working }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(10,17,40,0.78);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center">
+<p class="disp" style="margin:0;font-weight:700;font-size:clamp(18px,2.4vw,26px)">{{workLabel}}</p>
+<div style="position:relative;overflow:hidden;width:min(260px,70%);height:6px;background:#34405E"><div class="sweep" style="position:absolute;left:0;top:0;width:40%;height:100%;background:#FF7A1A"></div></div>
+</div>
+</sc-if>
+</div>
+
+<p style="margin:10px 0 0;font-size:13px;color:#5B6784">Tap a character to say hi.</p>
+<p aria-label="{{capLabel}}" style="margin:18px 0 0;min-height:4.8em;font-size:clamp(18px,1.9vw,22px);line-height:1.45;font-weight:500"><sc-for list="{{words}}" as="w" hint-placeholder-count="12"><span aria-hidden="true" style="color:{{w.c}};background:{{w.bg}};border-radius:3px;transition:color 0.3s ease,background-color 0.3s ease">{{w.t}}</span></sc-for></p>
+
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
+<button type="button" class="btn-ink" onClick="{{ togglePlay }}" style="display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;background:#0A1128;color:#FFFFFF;border:0;border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:16px;font-weight:700;cursor:pointer">
+<sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></sc-if>
+<sc-if value="{{ isPlaying }}" hint-placeholder-val="{{ false }}"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h3.5v12H1zM7.5 1H11v12H7.5z" fill="currentColor"/></svg></sc-if>
+{{playLabel}}</button>
+<div role="group" aria-label="Scenes" style="flex:1 1 140px;min-width:0;display:flex;gap:5px">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="4">
+<button type="button" aria-label="{{s.label}}" onClick="{{ s.jump }}" style="flex:1 1 0;min-width:0;height:12px;padding:0;border:0;background:{{s.bg}};cursor:pointer"></button>
+</sc-for>
+</div>
+<span style="font-size:14px;color:#5B6784">{{sceneLabel}}</span>
+</div>
+
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px">
+<span style="font-size:14px;font-weight:700;margin-right:2px">Sound</span>
+<sc-for list="{{soundChips}}" as="k" hint-placeholder-count="3">
+<button type="button" class="chip" aria-pressed="{{ k.active }}" onClick="{{ k.pick }}" style="min-height:42px;padding:0 14px;border:1.5px solid #0A1128;background:{{k.bg}};color:{{k.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">{{k.label}}</button>
+</sc-for>
+<button type="button" class="btn-out" onClick="{{ testSound }}" style="min-height:42px;padding:0 14px;border:1.5px solid #0A1128;background:transparent;color:#0A1128;border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer">Test sound</button>
+<label for="vol" style="display:flex;align-items:center;gap:8px;margin-left:6px;font-size:14px;font-weight:700">Volume
+<input id="vol" type="range" min="0" max="100" step="5" value="{{vol}}" onChange="{{setVol}}" style="width:110px;accent-color:#FF7A1A"></label>
+</div>
+<p style="margin:10px 0 0;font-size:13px;color:#5B6784">{{audioMsg}}</p>
+
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{steps}}" as="p" hint-placeholder-count="3">
+<span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:{{p.bg}};color:{{p.fg}};font-size:14px;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:{{p.dot}}"></span>{{p.label}}</span>
+</sc-for>
+</div>
+<sc-if value="{{ hasEnded }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:18px;padding:18px 20px;background:#0A1128;color:#FFFFFF;border-radius:8px;border-left:6px solid #FF7A1A">
+<p class="disp" style="margin:0;font-weight:700;font-size:20px;line-height:1.25">{{endTitle}}</p>
+<p style="margin:8px 0 0;color:#B9C4D6">{{endMoral}}</p>
+<p style="margin:8px 0 0;color:#6FE3C1;font-weight:600">{{endLine}}</p>
+</div>
+</sc-if>
+<sc-if value="{{ hasHint }}" hint-placeholder-val="{{ false }}">
+<p style="margin:14px 0 0;font-size:14px;color:#5B6784">{{hintLine}}</p>
+</sc-if>
+</div>
+
+<div style="flex:0 1 340px;min-width:0;width:100%;box-sizing:border-box;padding:22px;display:flex;flex-direction:column;gap:20px">
+<div>
+<p style="margin:0;font-size:14px;color:#5B6784">Script</p>
+<h3 class="disp" style="margin:4px 0 0;font-weight:700;font-size:22px;line-height:1.2">{{storyTitle}}</h3>
+<p style="margin:6px 0 0;font-size:14px;color:#5B6784">{{runtimeLabel}} · {{ageLabel}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{scriptItems}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{ s.jump }}" style="display:flex;gap:12px;text-align:left;width:100%;padding:10px 12px;border:1px solid {{s.border}};border-left:4px solid {{s.bar}};background:{{s.bg}};color:#0A1128;border-radius:4px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:14.5px;line-height:1.45;cursor:pointer"><span style="font-weight:700">{{s.n}}</span><span style="min-width:0">{{s.t}}</span></button>
+</sc-for>
+</div>
+<div>
+<p style="margin:0 0 4px;font-size:14px;font-weight:700">Who reads it aloud?</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+<sc-for list="{{voiceChips}}" as="v" hint-placeholder-count="3">
+<button type="button" class="chip" aria-pressed="{{ v.active }}" onClick="{{ v.pick }}" style="min-height:42px;padding:0 14px;border:1.5px {{v.line}} {{v.border}};background:{{v.bg}};color:{{v.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer">{{v.label}}</button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="margin-top:14px;height:56px;display:flex;align-items:center;gap:3px">
+<sc-for list="{{waveBars}}" as="b" hint-placeholder-count="30">
+<span class="bar" style="flex:1 1 0;min-width:0;height:{{b.h}}%;background:{{waveC}};animation-delay:{{b.d}};animation-play-state:{{wavePS}}"></span>
+</sc-for>
+</div>
+<button type="button" class="btn-out" onClick="{{ nextVoice }}" style="margin-top:12px;min-height:42px;padding:0 14px;border:1.5px solid #0A1128;background:transparent;color:#0A1128;border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer">Try another device voice</button>
+<p style="margin:8px 0 0;font-size:13px;color:#5B6784">{{voiceNote}}</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="who" style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(64px,9vw,112px)">
+<h2 class="disp" style="margin:0 0 40px;max-width:13em;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">Made for the people who tell the bedtime story.</h2>
+<div style="display:flex;flex-wrap:wrap;border-top:2px solid #0A1128">
+<div style="flex:1 1 280px;min-width:0;padding:28px 28px 8px 0">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px">Parents</h3>
+<p style="margin:12px 0 0;color:#34405E">Turn a problem from today, like a refused bath or a fear of the dog next door, into a story your child asks to hear again.</p>
+<p style="margin:16px 0 0;font-size:15px;font-weight:600">“Teach Aarav to brush his teeth before bed.”</p>
+</div>
+<div style="flex:1 1 280px;min-width:0;padding:28px 28px 8px 0">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px">Relatives</h3>
+<p style="margin:12px 0 0;color:#34405E">Far away from the grandchildren? Appear in their stories, with your own name and, if you choose, your own voice, wherever you live.</p>
+<p style="margin:16px 0 0;font-size:15px;font-weight:600">“Nani explains why we share the last mango.”</p>
+</div>
+<div style="flex:1 1 280px;min-width:0;padding:28px 0 8px 0">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px">Creators</h3>
+<p style="margin:12px 0 0;color:#34405E">Write an original series with the same characters in every episode, and approve each script before it is animated.</p>
+<p style="margin:16px 0 0;font-size:15px;font-weight:600">“Episode 4: The night shift at the library.”</p>
+</div>
+</div>
+</section>
+
+<section id="family" style="background:#0A1128;color:#FFFFFF">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:48px clamp(32px,6vw,80px);align-items:flex-start">
+<div style="flex:1 1 380px;min-width:0">
+<h2 class="disp" style="margin:0;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">Real people, only with their yes.</h2>
+<p style="margin:22px 0 0;max-width:30em;color:#B9C4D6">A grandmother, a cousin or the family dog can be characters. Before anyone appears in a story or lends a voice, they are asked first, and they can change their mind at any time.</p>
+<div style="margin-top:32px;background:#16203F;border:1px solid #2A3760;border-radius:8px;padding:20px 22px;max-width:30em">
+<p style="margin:0;font-size:14px;color:#8F9CBA">The message they receive</p>
+<p style="margin:10px 0 0;font-size:17px;line-height:1.5">{{askText}}</p>
+</div>
+</div>
+<div style="flex:1.2 1 420px;min-width:0">
+<p style="margin:0 0 14px;font-size:14px;color:#8F9CBA">Switch a person on to try it. Their chip in the studio unlocks.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{famCards}}" as="m" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:16px;padding:16px 18px;background:#16203F;border:1px solid #2A3760;border-radius:8px">
+<span aria-hidden="true" style="flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:{{m.color}};color:#0A1128;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">{{m.initial}}</span>
+<div style="flex:1 1 auto;min-width:0">
+<p style="margin:0;font-weight:700;font-size:18px">{{m.name}}</p>
+<p style="margin:2px 0 0;font-size:14px;color:{{m.statusColor}}">{{m.rel}} · {{m.status}}</p>
+</div>
+<button type="button" role="switch" aria-checked="{{ m.on }}" aria-label="{{m.aria}}" onClick="{{ m.toggle }}" style="flex:0 0 auto;position:relative;width:56px;height:32px;padding:0;border:0;border-radius:999px;background:{{m.track}};cursor:pointer"><span style="position:absolute;top:4px;left:{{m.knob}}px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .2s"></span></button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="stories" style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:44px">
+<h2 class="disp" style="margin:0;flex:1 1 420px;max-width:13em;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">Personal stories that teach.</h2>
+<p style="margin:0;flex:1 1 320px;max-width:28em;color:#34405E">A lesson sticks when it comes from someone the child trusts, in a place they know. Open any example in the studio and make it yours.</p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<sc-for list="{{exCards}}" as="x" hint-placeholder-count="3">
+<div style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #B9C4D6;border-radius:8px;overflow:hidden;display:flex;flex-direction:column">
+<div aria-hidden="true" style="position:relative;aspect-ratio:16/9;background:{{x.bg}}">
+<div style="position:absolute;{{x.sun}}"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:24%;background:{{x.ground}}"></div>
+<div style="position:absolute;left:36%;bottom:22%;width:9%;height:48%"><div style="position:absolute;top:0;left:0;width:100%;aspect-ratio:1;border-radius:50%;background:#EBC9A8"></div><div style="position:absolute;bottom:0;left:-10%;width:120%;height:62%;border-radius:55% 55% 6% 6% / 40% 40% 6% 6%;background:#6FE3C1"></div></div>
+<div style="position:absolute;left:54%;bottom:22%;width:10%;height:62%"><div style="position:absolute;top:0;left:0;width:100%;aspect-ratio:1;border-radius:50%;background:#EBC9A8"></div><div style="position:absolute;bottom:0;left:-10%;width:120%;height:66%;border-radius:55% 55% 6% 6% / 40% 40% 6% 6%;background:{{x.other}}"></div></div>
+</div>
+<div style="padding:22px;display:flex;flex-direction:column;gap:10px;flex:1 1 auto">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:22px;line-height:1.2">{{x.title}}</h3>
+<p style="margin:0;font-size:15px;color:#34405E">{{x.cast}}</p>
+<p style="margin:0;font-size:15px"><span style="color:#5B6784">Teaches </span><span style="font-weight:600">{{x.lesson}}</span></p>
+<a class="btn-out" href="#studio" onClick="{{ x.open }}" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #0A1128;color:#0A1128;text-decoration:none;border-radius:6px;font-weight:700;font-size:15px">Open in the studio</a>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top:56px;display:flex;flex-wrap:wrap;gap:0;background:#0A1128;color:#FFFFFF;border-radius:10px;overflow:hidden">
+<div style="flex:1.3 1 400px;min-width:0;padding:clamp(24px,4vw,44px)">
+<h3 class="disp" style="margin:0;font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.1">After the story, check what stayed.</h3>
+<p style="margin:16px 0 0;font-size:14px;color:#8F9CBA">Based on the story in the studio</p>
+<p style="margin:6px 0 0;font-size:clamp(19px,2vw,23px);line-height:1.4;font-weight:600">{{quizQ}}</p>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{quizOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{ o.pick }}" style="text-align:left;min-height:48px;padding:10px 16px;border:1.5px solid {{o.border}};background:{{o.bg}};color:{{o.fg}};border-radius:6px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:16px;font-weight:600;cursor:pointer">{{o.t}}</button>
+</sc-for>
+</div>
+<sc-if value="{{ hasFeedback }}" hint-placeholder-val="{{ false }}">
+<p aria-live="polite" style="margin:18px 0 0;color:#6FE3C1;font-weight:600;color:{{fbColor}}">{{quizFeedback}}</p>
+</sc-if>
+</div>
+<div style="flex:1 1 320px;min-width:0;padding:clamp(24px,4vw,44px);background:#16203F">
+<p style="margin:0;font-size:14px;color:#8F9CBA">What they have learned so far (sample data)</p>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{stats}}" as="t" hint-placeholder-count="4">
+<div>
+<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600"><span>{{t.label}}</span><span style="color:#B9C4D6">{{t.pct}}%</span></div>
+<div style="margin-top:6px;height:8px;background:#2A3760"><div style="height:100%;width:{{t.pct}}%;background:#6FE3C1"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="creators" style="background:#FFFFFF;border-top:1px solid #CBD4E1;border-bottom:1px solid #CBD4E1">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:40px">
+<h2 class="disp" style="margin:0;flex:1 1 420px;max-width:13em;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">For creators, a whole series on one board.</h2>
+<p style="margin:0;flex:1 1 320px;max-width:28em;color:#34405E">Keep your characters the same from episode to episode, and move each one from draft to approved script to ready to watch.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<sc-for list="{{boardCols}}" as="col" hint-placeholder-count="3">
+<div style="flex:1 1 280px;min-width:0;background:#EEF2F6;border:1px solid #CBD4E1;border-radius:8px;padding:16px">
+<p style="margin:0 0 14px;display:flex;justify-content:space-between;font-size:15px;font-weight:700"><span>{{col.title}}</span><span style="color:#5B6784">{{col.count}}</span></p>
+<div style="display:flex;flex-direction:column;gap:10px;min-height:120px">
+<sc-for list="{{col.items}}" as="ep" hint-placeholder-count="2">
+<div style="background:#FFFFFF;border:1px solid #B9C4D6;border-left:4px solid {{col.accent}};border-radius:4px;padding:12px 14px">
+<p style="margin:0;font-weight:600">{{ep.t}}</p>
+<div style="margin-top:10px;display:flex;gap:8px">
+<button type="button" onClick="{{ ep.back }}" aria-label="Move {{ep.t}} back" style="min-height:40px;padding:0 14px;border:1.5px solid #0A1128;background:transparent;color:#0A1128;border-radius:4px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer;opacity:{{ep.backOp}}">Back</button>
+<button type="button" onClick="{{ ep.fwd }}" aria-label="Move {{ep.t}} forward" style="min-height:40px;padding:0 14px;border:0;background:#0A1128;color:#FFFFFF;border-radius:4px;font-family:'Hanken Grotesk','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;font-size:14px;font-weight:600;cursor:pointer;opacity:{{ep.fwdOp}}">Move forward</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="how" style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:56px">
+<h2 class="disp" style="margin:0;flex:1 1 420px;max-width:13em;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">From one sentence to a finished story.</h2>
+<p style="margin:0;flex:1 1 320px;max-width:28em;color:#34405E">You stay in charge. Nothing is animated until you have read the script and approved it.</p>
+</div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:40px 28px">
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:22px;height:2px;background:#CBD4E1;overflow:hidden"><div class="sweep" style="width:30%;height:100%;background:#FF7A1A"></div></div>
+<div style="position:relative;flex:1 1 220px;min-width:0">
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#0A1128;color:#FFFFFF;font-weight:700;border-radius:50%">1</span>
+<h3 class="disp" style="margin:20px 0 0;font-weight:700;font-size:23px;line-height:1.2">Tell us the idea</h3>
+<p style="margin:10px 0 0;color:#34405E">Write a sentence or a page. “Meera is afraid of the dark” is enough.</p>
+</div>
+<div style="position:relative;flex:1 1 220px;min-width:0">
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#0A1128;color:#FFFFFF;font-weight:700;border-radius:50%">2</span>
+<h3 class="disp" style="margin:20px 0 0;font-weight:700;font-size:23px;line-height:1.2">Choose your cast</h3>
+<p style="margin:10px 0 0;color:#34405E">Name the characters. Add family members who have said yes.</p>
+</div>
+<div style="position:relative;flex:1 1 220px;min-width:0">
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#0A1128;color:#FFFFFF;font-weight:700;border-radius:50%">3</span>
+<h3 class="disp" style="margin:20px 0 0;font-weight:700;font-size:23px;line-height:1.2">Pick what it teaches</h3>
+<p style="margin:10px 0 0;color:#34405E">Sharing, road safety, the water cycle, a first word in Telugu. Set the child’s age.</p>
+</div>
+<div style="position:relative;flex:1 1 220px;min-width:0">
+<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#FF7A1A;color:#0A1128;font-weight:700;border-radius:50%">4</span>
+<h3 class="disp" style="margin:20px 0 0;font-weight:700;font-size:23px;line-height:1.2">Approve, then watch</h3>
+<p style="margin:10px 0 0;color:#34405E">Change any line. When the script is right, watch it and save it for bedtime.</p>
+</div>
+</div>
+</section>
+
+<section id="features" style="background:#E3E9F1;border-top:1px solid #CBD4E1">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px)">
+<h2 class="disp" style="margin:0 0 44px;max-width:13em;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">Everything starts with your own ideas.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+
+<div style="flex:2 1 460px;min-width:0;background:#0A1128;color:#FFFFFF;border-radius:8px;padding:clamp(24px,3vw,36px)">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:26px;line-height:1.15">Create from your own ideas</h3>
+<p style="margin:12px 0 0;max-width:30em;color:#B9C4D6">Start from a sentence, a memory or a problem you want to talk about. The story grows from what you wrote, not from a template.</p>
+<div style="margin-top:22px;padding:14px 16px;background:#16203F;border:1px solid #2A3760;border-radius:6px;font-size:15px;color:#B9C4D6">Teach Aarav to brush his teeth before bed<span class="dot" style="display:inline-block;width:2px;height:16px;margin-left:3px;vertical-align:text-bottom;background:#FF7A1A"></span></div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#FF7A1A;color:#0A1128;border-radius:8px;padding:clamp(24px,3vw,36px)">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:26px;line-height:1.15">Custom character names</h3>
+<p style="margin:12px 0 0">Choose every name, from the child at the centre to the neighbour’s cat.</p>
+<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:8px"><span style="padding:6px 12px;background:#0A1128;color:#FFFFFF;border-radius:999px;font-size:14px;font-weight:600">Aarav</span><span style="padding:6px 12px;background:#FFFFFF;border-radius:999px;font-size:14px;font-weight:600">Nani</span><span style="padding:6px 12px;background:#FFFFFF;border-radius:999px;font-size:14px;font-weight:600">Bruno</span></div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #B9C4D6;border-radius:8px;padding:clamp(24px,3vw,36px)">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px;line-height:1.15">Real family members, with permission</h3>
+<p style="margin:12px 0 0;color:#34405E">Include a grandparent, a cousin or yourself. Each person is asked first and can leave a story later.</p>
+<div style="margin-top:22px;display:flex;align-items:center;gap:12px"><span style="position:relative;display:inline-block;width:56px;height:32px;border-radius:999px;background:#0A1128"><span style="position:absolute;top:4px;left:28px;width:24px;height:24px;border-radius:50%;background:#FFFFFF"></span></span><span style="font-size:15px;font-weight:600">Nani said yes</span></div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #B9C4D6;border-radius:8px;padding:clamp(24px,3vw,36px)">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px;line-height:1.15">Useful for teaching anything</h3>
+<p style="margin:12px 0 0;color:#34405E">Manners, safety, health habits, school subjects, a second language. If you can explain it, it can be a story.</p>
+<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:8px"><span style="padding:6px 12px;background:#EEF2F6;border-radius:4px;font-size:14px;font-weight:600">Sharing</span><span style="padding:6px 12px;background:#EEF2F6;border-radius:4px;font-size:14px;font-weight:600">Road safety</span><span style="padding:6px 12px;background:#EEF2F6;border-radius:4px;font-size:14px;font-weight:600">Fractions</span><span style="padding:6px 12px;background:#EEF2F6;border-radius:4px;font-size:14px;font-weight:600">Telugu</span></div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#FFFFFF;border:1px solid #B9C4D6;border-radius:8px;padding:clamp(24px,3vw,36px)">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px;line-height:1.15">Built for creators too</h3>
+<p style="margin:12px 0 0;color:#34405E">Write an original series, keep characters consistent and publish stories you are proud to sign.</p>
+<div style="margin-top:22px;display:flex;gap:6px"><span style="flex:1;height:34px;background:#CBD4E1"></span><span style="flex:1;height:34px;background:#FF7A1A"></span><span style="flex:1;height:34px;background:#6FE3C1"></span></div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#D9F6EC;border-radius:8px;padding:clamp(24px,3vw,36px)">
+<h3 class="disp" style="margin:0;font-weight:700;font-size:24px;line-height:1.15">Read aloud in a familiar voice</h3>
+<p style="margin:12px 0 0;color:#1F4A3D">Hear it in a calm narrator’s voice, or in a relative’s own voice when they have agreed.</p>
+<div aria-hidden="true" style="margin-top:22px;height:40px;display:flex;align-items:center;gap:3px"><span style="flex:1;height:30%;background:#0A1128"></span><span style="flex:1;height:70%;background:#0A1128"></span><span style="flex:1;height:100%;background:#0A1128"></span><span style="flex:1;height:55%;background:#0A1128"></span><span style="flex:1;height:85%;background:#0A1128"></span><span style="flex:1;height:40%;background:#0A1128"></span><span style="flex:1;height:75%;background:#0A1128"></span><span style="flex:1;height:35%;background:#0A1128"></span></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="faq" style="max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,48px)">
+<h2 class="disp" style="margin:0 0 36px;max-width:13em;font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-0.02em;text-wrap:balance">Questions parents ask first.</h2>
+<div style="max-width:52em;border-top:1px solid #B9C4D6">
+<details style="border-bottom:1px solid #B9C4D6;padding:18px 0"><summary style="cursor:pointer;font-weight:700;font-size:19px">Who decides what is in the story?</summary><p style="margin:12px 0 0;color:#34405E">You do. You read and edit the script, and nothing is animated until you approve it.</p></details>
+<details style="border-bottom:1px solid #B9C4D6;padding:18px 0"><summary style="cursor:pointer;font-weight:700;font-size:19px">Can a relative appear without knowing?</summary><p style="margin:12px 0 0;color:#34405E">No. Each person is asked first. Until they say yes, their character and voice stay locked, and they can withdraw later.</p></details>
+<details style="border-bottom:1px solid #B9C4D6;padding:18px 0"><summary style="cursor:pointer;font-weight:700;font-size:19px">Is it safe for young children?</summary><p style="margin:12px 0 0;color:#34405E">Stories are written for the age you set, from 3 to 9, and you review every line before your child sees it.</p></details>
+<details style="border-bottom:1px solid #B9C4D6;padding:18px 0"><summary style="cursor:pointer;font-weight:700;font-size:19px">How long does a story take to make?</summary><p style="margin:12px 0 0;color:#34405E">In this preview it takes a few seconds, and the studio is simulated. Real generation times will be shown when the product launches.</p></details>
+<details style="border-bottom:1px solid #B9C4D6;padding:18px 0"><summary style="cursor:pointer;font-weight:700;font-size:19px">Can I use it in another language?</summary><p style="margin:12px 0 0;color:#34405E">Planned. Teaching a first word in Telugu or Hindi is one of the lessons families have asked for most.</p></details>
+</div>
+</section>
+
+<section id="start" style="background:#0A1128;color:#FFFFFF;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;right:-160px;top:-200px;width:760px;height:760px;background:radial-gradient(circle,rgba(255,122,26,0.42) 0%,rgba(255,122,26,0) 64%);pointer-events:none"></div>
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(72px,11vw,136px) clamp(20px,4vw,48px)">
+<h2 class="disp" style="margin:0;max-width:12em;font-weight:800;font-size:clamp(40px,7vw,100px);line-height:0.98;letter-spacing:-0.025em;text-wrap:balance">Tonight’s story starts with one sentence.</h2>
+<p style="margin:28px 0 0;max-width:30em;font-size:clamp(18px,1.6vw,21px);color:#B9C4D6">Tell us what you want your child to understand, and who should be in the story. We will help with the rest.</p>
+<div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:14px 16px">
+<a class="btn-acc" href="#studio" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;background:#FF7A1A;color:#0A1128;text-decoration:none;border-radius:6px;font-weight:700;font-size:18px">Create a Story</a>
+<a class="btn-out" href="#stories" style="display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border:1.5px solid #FFFFFF;color:#FFFFFF;text-decoration:none;border-radius:6px;font-weight:700;font-size:18px">
+<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>
+Watch Examples</a>
+</div>
+</div>
+</section>
+
+<footer style="background:#060B1C;color:#8F9CBA">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,56px) clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;font-size:15px">
+<div style="flex:1 1 300px;min-width:0;max-width:26em">
+<p class="disp" style="margin:0;font-weight:700;font-size:20px;color:#FFFFFF">Story Snith AI</p>
+<p style="margin:10px 0 0">Animated stories made from your own ideas. Real people appear only with their permission.</p>
+</div>
+<nav aria-label="Footer" style="display:flex;flex-direction:column;gap:6px">
+<a class="nav-a" href="#studio" style="text-decoration:none;color:#FFFFFF">Studio</a>
+<a class="nav-a" href="#family" style="text-decoration:none;color:#FFFFFF">Family</a>
+<a class="nav-a" href="#stories" style="text-decoration:none;color:#FFFFFF">Stories</a>
+<a class="nav-a" href="#features" style="text-decoration:none;color:#FFFFFF">Features</a>
+</nav>
+<p style="flex:1 1 100%;margin:0;padding-top:20px;border-top:1px solid #1B2547;font-size:14px">© 2026 Story Snith AI</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.timers = [];
+    this.tok = 0;
+    this.live = [];
+    this.curTexts = [];
+    this.curLesson = "teeth";
+    this.curVoice = "warm";
+    if (typeof document !== "undefined") {
+      this.unlock = () => {
+        this.audioInit();
+        try {
+          if (this.ac) {
+            const sb = this.ac.createBuffer(1, 1, 22050);
+            const ss = this.ac.createBufferSource();
+            ss.buffer = sb;
+            ss.connect(this.ac.destination);
+            ss.start(0);
+          }
+        } catch (e) {}
+      };
+      ["pointerdown", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, this.unlock, true));
+    }
+    const base = {
+      child: "Aarav",
+      prompt: "Teach Aarav to brush his teeth before bed, with Nani explaining.",
+      lessonKey: "teeth",
+      castSel: { nani: true, mama: false, dadu: false, bruno: false },
+      perm: { nani: true, mama: true, dadu: false, bruno: true },
+      age: 5,
+      length: 3,
+      lang: "en",
+      gender: "boy"
+    };
+    this.state = Object.assign({}, base, {
+      built: this.snap(base),
+      working: false,
+      step: 3,
+      scene: 0,
+      playing: false,
+      voice: "nani",
+      wordIdx: -1,
+      moving: false,
+      fresh: false,
+      ended: false,
+      bed: false,
+      voiceName: "",
+      audioMsg: "Music and sounds are generated live in your browser. Narration uses your device’s built-in voice. Press Test sound to check your speakers.",
+      music: true,
+      narr: true,
+      sfxOn: true,
+      vol: 70,
+      quiz: null,
+      eps: [
+        { t: "The library door", s: 2 },
+        { t: "The missing book", s: 1 },
+        { t: "Rain in the reading room", s: 0 },
+        { t: "The night shift", s: 0 }
+      ]
+    });
+  }
+
+  componentWillUnmount() {
+    this.clearPlay();
+    this.musicStop(true);
+    this.timers.forEach((t) => clearTimeout(t));
+    if (this.mvT) clearTimeout(this.mvT);
+    if (this.unlock && typeof document !== "undefined") ["pointerdown", "keydown", "touchstart"].forEach((ev) => document.removeEventListener(ev, this.unlock, true));
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+  }
+
+  snap(o) {
+    const ids = ["nani", "mama", "dadu", "bruno"].filter((id) => o.castSel[id] && o.perm[id]);
+    return {
+      child: (o.child || "").trim() || "Your child",
+      lessonKey: o.lessonKey,
+      cast: ids,
+      age: o.age,
+      length: o.length,
+      lang: o.lang,
+      gender: o.gender
+    };
+  }
+
+  /* ---------- playback ---------- */
+
+  stopPlay() { this.clearPlay(); }
+
+  clearPlay() {
+    this.tok = (this.tok || 0) + 1;
+    if (this.wIv) { clearInterval(this.wIv); this.wIv = null; }
+    if (this.nxT) { clearTimeout(this.nxT); this.nxT = null; }
+    if (this.stT) { clearTimeout(this.stT); this.stT = null; }
+    if (this.wd) { clearTimeout(this.wd); this.wd = null; }
+    this.speaking = false;
+    this.synced = false;
+    this.cancelSpeech();
+  }
+
+  cancelSpeech() {
+    this.spkId = (this.spkId || 0) + 1;
+    if (this.pT) { clearTimeout(this.pT); this.pT = null; }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    this.utt = null;
+    this.duck(false);
+  }
+
+  go(i) {
+    const prev = this.state.scene;
+    this.setState({ scene: i, wordIdx: -1, ended: false, moving: prev !== i });
+    if (prev !== i) {
+      if (this.mvT) clearTimeout(this.mvT);
+      this.mvT = setTimeout(() => this.setState({ moving: false }), 2000);
+    }
+  }
+
+  jump(i) {
+    const was = this.state.playing;
+    this.sfx("tick");
+    this.clearPlay();
+    if (was) this.playFrom(i); else this.go(i);
+  }
+
+  playFrom(i) {
+    this.clearPlay();
+    const tk = this.tok;
+    const text = (this.curTexts || [])[i] || "";
+    const words = text.split(/\s+/).filter(Boolean);
+    const offs = [];
+    const re = /\S+/g;
+    let m;
+    while ((m = re.exec(text))) offs.push(m.index);
+    const idxAt = (ci) => {
+      let idx = 0;
+      for (let j = 0; j < offs.length; j++) if (offs[j] <= ci) idx = j;
+      return idx;
+    };
+    const vk = this.curVoice || "warm";
+    const per = { nani: 400, warm: 360, calm: 480 }[vk] || 380;
+    if (this.state.scene !== i) this.sfx("scene");
+    this.go(i);
+
+    let k = -1;
+    let cap = words.length - 1;
+    let timerDone = false;
+    let done = false;
+    this.hasSpeech = false;
+
+    const finish = () => {
+      if (done || tk !== this.tok) return;
+      done = true;
+      if (this.wIv) { clearInterval(this.wIv); this.wIv = null; }
+      if (this.wd) { clearTimeout(this.wd); this.wd = null; }
+      this.speaking = false;
+      this.cancelSpeech();
+      this.setState({ wordIdx: words.length });
+      this.nxT = setTimeout(() => {
+        if (tk !== this.tok) return;
+        if (i >= 3) this.endStory(); else this.playFrom(i + 1);
+      }, 1100);
+    };
+    this.endCheck = () => {
+      if (tk !== this.tok) return;
+      if (!this.speaking && (timerDone || this.hasSpeech || this.synced)) finish();
+    };
+
+    this.stT = setTimeout(() => {
+      if (tk !== this.tok) return;
+      const onWord = (ci) => {
+        const idx = idxAt(ci);
+        this.synced = true;
+        if (idx !== k) { k = idx; this.setState({ wordIdx: idx }); }
+      };
+      const onSeg = (ci, nextCi) => {
+        this.hasSpeech = true;
+        const idx = idxAt(ci);
+        cap = nextCi == null ? words.length - 1 : Math.max(idx, idxAt(nextCi) - 1);
+        if (!this.synced && idx > k) { k = idx; this.setState({ wordIdx: k }); }
+      };
+      const onEnd = () => {
+        if (tk !== this.tok) return;
+        this.speaking = false;
+        this.endCheck();
+      };
+      this.speaking = this.speak(text, vk, { onWord, onSeg, onEnd });
+      this.wIv = setInterval(() => {
+        if (tk !== this.tok || this.synced) return;
+        if (this.hasSpeech) {
+          if (k < cap) { k += 1; this.setState({ wordIdx: k }); }
+          return;
+        }
+        k += 1;
+        if (k >= words.length) {
+          clearInterval(this.wIv);
+          this.wIv = null;
+          timerDone = true;
+          this.setState({ wordIdx: words.length });
+          this.endCheck();
+          return;
+        }
+        this.setState({ wordIdx: k });
+      }, per);
+      this.wd = setTimeout(() => { if (tk === this.tok) finish(); }, words.length * per * 1.8 + 8000);
+    }, 700);
+  }
+
+  endStory() {
+    this.clearPlay();
+    this.setState({ playing: false, ended: true });
+    this.musicStop(false);
+    this.sfx("done");
+  }
+
+  togglePlay() {
+    if (this.state.working) return;
+    this.audioInit();
+    if (this.state.playing) {
+      this.clearPlay();
+      this.musicStop(false);
+      this.setState({ playing: false });
+      return;
+    }
+    const from = this.state.scene >= 3 ? 0 : this.state.scene;
+    this.setState({ playing: true });
+    this.musicStart(this.curLesson, false);
+    this.playFrom(from);
+    this.timers.push(setTimeout(() => {
+      if (this.ac && this.ac.state !== "running") this.setState({ audioMsg: "Your browser is blocking sound in this view. Click the page once, then press Test sound." });
+    }, 700));
+  }
+
+  generate() {
+    if (this.state.working) return;
+    this.audioInit();
+    this.clearPlay();
+    this.musicStop(false);
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers = [];
+    const snap = this.snap(this.state);
+    this.setState({ working: true, step: 0, playing: false });
+    this.sfx("step");
+    this.timers.push(setTimeout(() => { this.setState({ step: 1 }); this.sfx("step"); }, 900));
+    this.timers.push(setTimeout(() => { this.setState({ step: 2 }); this.sfx("step"); }, 1800));
+    this.timers.push(setTimeout(() => {
+      this.setState({ working: false, step: 3, built: snap, scene: 0, wordIdx: -1, moving: false, fresh: true, ended: false, quiz: null });
+      this.sfx("done");
+    }, 2700));
+    this.timers.push(setTimeout(() => this.setState({ fresh: false }), 4300));
+  }
+
+  toggleSound(key) {
+    const nv = !this.state[key];
+    this.audioInit();
+    this.setState({ [key]: nv });
+    if (key === "music") {
+      if (!nv) this.musicStop(false);
+      else if (this.state.playing) this.musicStart(this.curLesson, true);
+    } else if (key === "narr") {
+      if (!nv) {
+        this.cancelSpeech();
+        this.speaking = false;
+        this.synced = false;
+        if (this.endCheck) this.endCheck();
+      }
+    }
+    if (key === "bed") setTimeout(() => this.duck(false), 60);
+    if (key !== "sfxOn") this.sfx("tick");
+  }
+
+  testSound() {
+    if (!this.audioInit()) {
+      this.setState({ audioMsg: "This view does not allow sound. Open the page in a full browser tab and try again." });
+      return;
+    }
+    const go = () => {
+      const st = this.ac.state;
+      const t = this.ac.currentTime + 0.03;
+      [523.25, 659.25, 783.99].forEach((f, i) => this.pluck(f, t + i * 0.14, 0.4));
+      let msg = "Sound is working. If you hear nothing, check your volume and that your device is not on silent.";
+      let spoke = false;
+      if (this.state.narr) spoke = this.speak("Hello. This is the narrator.", this.curVoice, null);
+      if (st !== "running") msg = "Your browser is blocking sound here. Click the page once, then press Test sound again.";
+      else if (this.state.narr) {
+        let n = 0;
+        try { n = window.speechSynthesis.getVoices().length; } catch (e) {}
+        if (!spoke || n === 0) msg += " No narration voice is available in this view, so stories show highlighted text with music only.";
+      }
+      this.setState({ audioMsg: msg });
+    };
+    const r = this.ac.resume();
+    if (r && r.then) r.then(go, go); else go();
+  }
+
+  setVolume(v) {
+    this.setState({ vol: v });
+    if (this.master && this.ac) this.master.gain.setTargetAtTime(v / 100, this.ac.currentTime, 0.05);
+  }
+
+  /* ---------- narration ---------- */
+
+  rankVoices(vk) {
+    try {
+      const vs = window.speechSynthesis.getVoices() || [];
+      if (!vs.length) return [];
+      const bad = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|organ|superstar|trinoids|whisper|wobble|zarvox|jester|fred|junior|ralph|princess|eddy|grandma|grandpa|reed|rocko|sandy|shelley|flo\b/i;
+      const lang = this.curLang || "en";
+      const lre = new RegExp("^" + lang, "i");
+      let pool = vs.filter((v) => lre.test(v.lang) && !bad.test(v.name));
+      if (lang === "en") {
+        if (!pool.length) pool = vs.filter((v) => !bad.test(v.name));
+        if (!pool.length) pool = vs;
+      }
+      if (!pool.length) return [];
+      const fem = /female|samantha|zira|susan|aria|jenny|libby|sonia|karen|moira|tessa|veena|heera|neerja|swara|natasha|clara|emma|ava|michelle|joanna|kendra|kimberly|salli|nova|serena|fiona|allison|shruti|kalpana|lekha|aditi|raveena|pallavi|priya/i;
+      const mal = /\bmale\b|daniel|david|guy|ryan|alex|ravi|prabhat|mark|james|george|thomas|oliver|arthur|brian|eric|davis|tony|christopher|roger|liam|andrew|brandon|mohan|madhur|hemant/i;
+      const score = (v) => {
+        const n = v.name;
+        const f = fem.test(n);
+        const ml = !f && mal.test(n);
+        let sc = 0;
+        if (/natural|neural|online/i.test(n)) sc += 9;
+        if (/premium|enhanced|siri/i.test(n)) sc += 7;
+        if (/google/i.test(n)) sc += 4;
+        if (!v.localService) sc += 2;
+        if (/compact/i.test(n)) sc -= 3;
+        if (/en[-_]IN/i.test(v.lang)) sc += vk === "nani" ? 4 : 1;
+        if (/en[-_](US|GB|AU|IN)/i.test(v.lang)) sc += 1;
+        if (vk === "warm") sc += ml ? 3 : f ? 1 : 0;
+        else sc += f ? 3 : 0;
+        return sc;
+      };
+      return pool.map((v, i) => ({ v, i, s: score(v) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.v);
+    } catch (e) { return []; }
+  }
+
+  pickVoice(vk) {
+    const r = this.rankVoices(vk);
+    if (!r.length) return null;
+    return r[(this.vOff || 0) % r.length];
+  }
+
+  nextVoice() {
+    this.audioInit();
+    this.vOff = (this.vOff || 0) + 1;
+    const r = this.rankVoices(this.curVoice);
+    if (r.length) this.setState({ voiceName: r[this.vOff % r.length].name });
+    else this.setState({ audioMsg: "No device voices were found in this view, so narration is unavailable here." });
+    this.sample(this.curVoice);
+  }
+
+  segs(text) {
+    const out = [];
+    const re = /[^,;:.!?…।]+[,;:.!?…।]*[”"’']*\s*/g;
+    let m;
+    let inQ = false;
+    while ((m = re.exec(text))) {
+      const raw = m[0];
+      const t = raw.trim();
+      if (!t) continue;
+      const lead = raw.length - raw.replace(/^\s+/, "").length;
+      if (/^[“"]/.test(t)) inQ = true;
+      const punct = (t.match(/[,;:.!?…।]+/g) || [""]).slice(-1)[0];
+      const last = punct.slice(-1);
+      const pause = last === "," || last === ";" || last === ":" ? 190 : last === "?" || last === "!" ? 460 : last === "." || last === "…" || last === "।" ? 420 : 140;
+      out.push({ text: t, start: m.index + lead, dialog: inQ, last, pause });
+      if (/”/.test(t)) inQ = false;
+    }
+    return out;
+  }
+
+  speak(text, vk, cb) {
+    if (!this.state.narr) return false;
+    const ss = window.speechSynthesis;
+    if (!ss || typeof SpeechSynthesisUtterance === "undefined") return false;
+    try {
+      this.spkId = (this.spkId || 0) + 1;
+      const id = this.spkId;
+      if (this.pT) { clearTimeout(this.pT); this.pT = null; }
+      ss.cancel();
+      const segs = this.segs(text);
+      if (!segs.length) return false;
+      const P = { nani: { r: 0.86, p: 1.2, m: 1.1 }, warm: { r: 0.93, p: 1.0, m: 1 }, calm: { r: 0.74, p: 0.9, m: 1.5 } }[vk] || { r: 0.93, p: 1, m: 1 };
+      const vol = Math.max(0.2, Math.min(1, (this.state.vol == null ? 70 : this.state.vol) / 100 + 0.15));
+      const v = this.pickVoice(vk);
+      if (!v && (this.curLang || "en") !== "en") {
+        const nm = this.curLang === "te" ? "Telugu" : "Hindi";
+        if ((this.state.audioMsg || "").indexOf(nm) < 0) this.setState({ audioMsg: "No " + nm + " voice was found on this device, so this story shows highlighted text with music only. Edge and Android phones usually include one." });
+        return false;
+      }
+      if (v && this.state.voiceName !== v.name) this.setState({ voiceName: v.name });
+      let n = 0;
+      const next = () => {
+        if (id !== this.spkId) return;
+        if (n >= segs.length) {
+          this.duck(false);
+          if (cb && cb.onEnd) cb.onEnd();
+          return;
+        }
+        const idx = n;
+        const sg = segs[n++];
+        const u = new SpeechSynthesisUtterance(sg.text);
+        let pitch = P.p;
+        let rate = P.r;
+        if (sg.dialog) { pitch += 0.14; rate *= 1.04; }
+        if (sg.last === "?") pitch += 0.1;
+        else if (sg.last === "!") { pitch += 0.06; rate *= 1.04; }
+        else if (sg.last === ".") pitch -= 0.05;
+        else if (sg.last === ",") pitch += 0.02;
+        pitch += (Math.random() - 0.5) * 0.04;
+        rate *= 1 + (Math.random() - 0.5) * 0.04;
+        u.pitch = Math.max(0.5, Math.min(2, pitch));
+        u.rate = Math.max(0.5, Math.min(1.6, rate));
+        u.volume = vol;
+        if (v) { u.voice = v; u.lang = v.lang; }
+        u.onstart = () => {
+          this.duck(true);
+          if (id === this.spkId && cb && cb.onSeg) cb.onSeg(sg.start, segs[idx + 1] ? segs[idx + 1].start : null);
+        };
+        u.onboundary = (e) => {
+          if (id === this.spkId && cb && cb.onWord && typeof e.charIndex === "number") cb.onWord(sg.start + e.charIndex);
+        };
+        const done = () => {
+          if (id !== this.spkId) return;
+          this.pT = setTimeout(next, Math.round(sg.pause * P.m));
+        };
+        u.onend = done;
+        u.onerror = done;
+        this.utt = u;
+        ss.speak(u);
+      };
+      next();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  sample(vk) {
+    if (this.state.playing || !this.state.narr) return;
+    const c = (this.state.child || "").trim() || "there";
+    this.speak(this.curLang === "hi" ? "नमस्ते, " + c + "। शुरू करें?" : this.curLang === "te" ? "నమస్కారం, " + c + ". మొదలుపెడదామా?" : "Hello, " + c + ". Shall we begin?", vk, null);
+  }
+
+  /* ---------- audio engine (Web Audio, generated live) ---------- */
+
+  audioInit() {
+    try {
+      if (this.ac) { if (this.ac.state === "suspended") this.ac.resume(); return true; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      const ac = new AC();
+      this.ac = ac;
+      const v = this.state.vol == null ? 70 : this.state.vol;
+      const master = ac.createGain();
+      master.gain.value = v / 100;
+      const comp = ac.createDynamicsCompressor();
+      master.connect(comp);
+      comp.connect(ac.destination);
+      this.master = master;
+      const len = Math.floor(ac.sampleRate * 2.8);
+      const ir = ac.createBuffer(2, len, ac.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      }
+      const rev = ac.createConvolver();
+      rev.buffer = ir;
+      const rg = ac.createGain();
+      rg.gain.value = 0.4;
+      rev.connect(rg);
+      rg.connect(master);
+      const mk = (g, wet) => {
+        const n = ac.createGain();
+        n.gain.value = g;
+        n.connect(master);
+        if (wet) n.connect(rev);
+        return n;
+      };
+      this.musicBus = mk(0, true);
+      this.ambBus = mk(0, false);
+      this.sfxBus = mk(1.3, true);
+      const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+      const nd = nb.getChannelData(0);
+      for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      this.noiseBuf = nb;
+      this.live = [];
+      return true;
+    } catch (e) {
+      this.ac = null;
+      return false;
+    }
+  }
+
+  hz(root, semi) { return root * Math.pow(2, semi / 12); }
+
+  tone(f, t, dur, type, g, bus, glide) {
+    const ac = this.ac;
+    const o = ac.createOscillator();
+    const gn = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(g, t + 0.01);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(gn);
+    gn.connect(bus || this.sfxBus);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  pluck(f, t, v, bus) {
+    [[1, 1], [2, 0.28], [3.01, 0.1]].forEach((p) => this.tone(f * p[0], t, 1.8 / p[0], "sine", v * p[1] * 1.7, bus || this.sfxBus));
+  }
+
+  noiseBurst(t, dur, type, f0, f1, g, bus) {
+    const ac = this.ac;
+    const src = ac.createBufferSource();
+    src.buffer = this.noiseBuf;
+    src.loop = true;
+    const flt = ac.createBiquadFilter();
+    flt.type = type;
+    flt.Q.value = 1.1;
+    flt.frequency.setValueAtTime(f0, t);
+    flt.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const gn = ac.createGain();
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(g, t + dur * 0.4);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(flt);
+    flt.connect(gn);
+    gn.connect(bus || this.sfxBus);
+    src.start(t);
+    src.stop(t + dur + 0.05);
+  }
+
+  sfx(kind) {
+    if (!this.state.sfxOn) return;
+    if (!this.audioInit()) return;
+    const t = this.ac.currentTime + 0.01;
+    if (kind === "tick") this.tone(1046, t, 0.07, "sine", 0.22);
+    else if (kind === "on") { this.pluck(523.25, t, 0.2); this.pluck(784, t + 0.09, 0.2); }
+    else if (kind === "off") { this.pluck(523.25, t, 0.16); this.pluck(392, t + 0.09, 0.16); }
+    else if (kind === "step") this.tone(420, t, 0.16, "sine", 0.24, null, 760);
+    else if (kind === "done") [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.pluck(f, t + i * 0.11, 0.2));
+    else if (kind === "scene") { this.noiseBurst(t, 0.7, "bandpass", 260, 1700, 0.13); this.pluck(880, t + 0.35, 0.1); }
+    else if (kind === "good") [659.25, 987.77, 1318.5].forEach((f, i) => this.pluck(f, t + i * 0.1, 0.22));
+    else if (kind === "pop") { this.tone(480, t, 0.14, "sine", 0.26, null, 980); this.pluck(1318.5, t + 0.1, 0.12); }
+    else if (kind === "woof") { this.tone(330, t, 0.16, "sawtooth", 0.2, null, 170); this.noiseBurst(t, 0.12, "bandpass", 700, 1200, 0.1); this.tone(300, t + 0.22, 0.16, "sawtooth", 0.18, null, 160); }
+    else if (kind === "bad") this.tone(240, t, 0.35, "triangle", 0.24, null, 170);
+  }
+
+  duck(on) {
+    if (!this.ac || !this.musicBus) return;
+    const now = this.ac.currentTime;
+    this.musicBus.gain.setTargetAtTime(this.musicRunning ? (on ? 0.35 : 0.9) * (this.state.bed ? 0.5 : 1) : 0, now, 0.4);
+  }
+
+  moods() {
+    return {
+      teeth: { root: 261.63, bpm: 84, sc: [0, 2, 4, 7, 9], ch: [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]], amb: "drip" },
+      dark: { root: 220, bpm: 62, sc: [0, 3, 5, 7, 10], ch: [[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]], amb: "night" },
+      sharing: { root: 196, bpm: 100, sc: [0, 2, 4, 7, 9], ch: [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]], amb: "birds" },
+      road: { root: 293.66, bpm: 108, sc: [0, 2, 4, 7, 9], ch: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]], amb: "town" },
+      truth: { root: 174.61, bpm: 72, sc: [0, 2, 4, 7, 9], ch: [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]], amb: "room" }
+    };
+  }
+
+  musicStart(key, force) {
+    if (!force && !this.state.music) return;
+    if (!this.audioInit()) return;
+    const all = this.moods();
+    const m = all[key] || all.teeth;
+    this.musicStop(true);
+    const ac = this.ac;
+    this.mood = m;
+    this.mStep = 0;
+    this.mi = 4;
+    this.nextT = ac.currentTime + 0.15;
+    this.ambT = ac.currentTime + 1;
+    this.musicRunning = true;
+    const now = ac.currentTime;
+    this.musicBus.gain.cancelScheduledValues(now);
+    this.musicBus.gain.setTargetAtTime(this.state.bed ? 0.45 : 0.9, now, 0.9);
+    this.ambStart(m.amb);
+    this.mIv = setInterval(() => this.schedule(), 160);
+  }
+
+  musicStop(quick) {
+    if (this.mIv) { clearInterval(this.mIv); this.mIv = null; }
+    this.musicRunning = false;
+    if (!this.ac || !this.musicBus) return;
+    const now = this.ac.currentTime;
+    this.musicBus.gain.cancelScheduledValues(now);
+    this.musicBus.gain.setTargetAtTime(0, now, quick ? 0.05 : 0.6);
+    if (quick && this.live) {
+      this.live.forEach((g) => { try { g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0, now, 0.05); } catch (e) {} });
+      this.live = [];
+    }
+    this.ambStop(quick);
+  }
+
+  schedule() {
+    if (!this.ac || !this.mood || !this.musicRunning) return;
+    const ac = this.ac;
+    const m = this.mood;
+    const spb = 60 / m.bpm;
+    const e = spb / 2;
+    while (this.nextT < ac.currentTime + 0.5) {
+      const s = this.mStep;
+      const t = this.nextT;
+      const chord = m.ch[Math.floor(s / 8) % 4];
+      if (s % 8 === 0) {
+        chord.forEach((n) => this.pad(this.hz(m.root, n - 12), t, spb * 4));
+        this.tone(this.hz(m.root, chord[0] - 24), t, spb * 1.8, "sine", 0.34, this.musicBus);
+      }
+      const strong = s % 2 === 0;
+      if (Math.random() < (strong ? 0.72 : 0.34)) {
+        const steps = [-2, -1, -1, 0, 1, 1, 2];
+        this.mi = Math.max(0, Math.min(9, this.mi + steps[Math.floor(Math.random() * steps.length)]));
+        const semi = m.sc[this.mi % 5] + 12 * Math.floor(this.mi / 5);
+        this.pluck(this.hz(m.root, semi + 12), t + Math.random() * 0.02, strong ? 0.17 : 0.11, this.musicBus);
+      }
+      this.nextT += e;
+      this.mStep += 1;
+    }
+    this.ambTick();
+  }
+
+  pad(f, t, dur) {
+    const ac = this.ac;
+    const g = ac.createGain();
+    const flt = ac.createBiquadFilter();
+    flt.type = "lowpass";
+    flt.frequency.value = 1100;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.5);
+    [-6, 6].forEach((c) => {
+      const o = ac.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = f;
+      o.detune.value = c;
+      o.connect(flt);
+      o.start(t);
+      o.stop(t + dur + 1.7);
+    });
+    flt.connect(g);
+    g.connect(this.musicBus);
+    this.live = (this.live || []).concat([g]).slice(-14);
+  }
+
+  ambStart(kind) {
+    this.ambStop(true);
+    const ac = this.ac;
+    this.ambKind = kind;
+    const lv = { night: [380, 0.05], drip: [220, 0.02], birds: [500, 0.025], town: [260, 0.07], room: [160, 0.03] }[kind] || [300, 0.03];
+    const src = ac.createBufferSource();
+    src.buffer = this.noiseBuf;
+    src.loop = true;
+    const f = ac.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = lv[0];
+    const g = ac.createGain();
+    g.gain.value = lv[1];
+    const lfo = ac.createOscillator();
+    lfo.frequency.value = 0.12;
+    const lg = ac.createGain();
+    lg.gain.value = lv[1] * 0.6;
+    lfo.connect(lg);
+    lg.connect(g.gain);
+    lfo.start();
+    src.connect(f);
+    f.connect(g);
+    g.connect(this.ambBus);
+    src.start();
+    this.amb = { src, lfo };
+    const now = ac.currentTime;
+    this.ambBus.gain.cancelScheduledValues(now);
+    this.ambBus.gain.setTargetAtTime(1.6, now, 1.5);
+  }
+
+  ambStop(quick) {
+    if (!this.ac || !this.ambBus) return;
+    const now = this.ac.currentTime;
+    this.ambBus.gain.cancelScheduledValues(now);
+    this.ambBus.gain.setTargetAtTime(0, now, quick ? 0.05 : 0.6);
+    const a = this.amb;
+    this.amb = null;
+    if (a) setTimeout(() => { try { a.src.stop(); a.lfo.stop(); } catch (e) {} }, quick ? 300 : 2500);
+  }
+
+  ambTick() {
+    if (!this.ac || !this.amb) return;
+    const ac = this.ac;
+    if (this.ambT > ac.currentTime + 0.4) return;
+    const t = Math.max(this.ambT, ac.currentTime + 0.05);
+    const k = this.ambKind;
+    const bus = this.ambBus;
+    if (k === "night") {
+      const n = 3 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) this.tone(4300 + Math.random() * 120, t + i * 0.085, 0.05, "sine", 0.018, bus);
+      this.ambT = t + 0.9 + Math.random() * 1.6;
+    } else if (k === "birds") {
+      const f0 = 2300 + Math.random() * 900;
+      const n = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) this.tone(f0, t + i * 0.14, 0.11, "sine", 0.03, bus, f0 * 1.45);
+      this.ambT = t + 1.8 + Math.random() * 3.5;
+    } else if (k === "drip") {
+      this.tone(1500, t, 0.09, "sine", 0.04, bus, 700);
+      this.ambT = t + 1.6 + Math.random() * 2.6;
+    } else if (k === "town") {
+      this.noiseBurst(t, 3.2, "bandpass", 180, 700, 0.05, bus);
+      this.ambT = t + 4 + Math.random() * 5;
+    } else {
+      this.noiseBurst(t, 0.03, "highpass", 3000, 4000, 0.04, bus);
+      this.ambT = t + 1.0;
+    }
+  }
+
+  renderVals() {
+    const st = this.state;
+    const b = st.built;
+
+    const people = {
+      nani: { name: "Nani", rel: "Grandmother", color: "#FF7A1A" },
+      mama: { name: "Mama", rel: "Mother", color: "#3A4B7A" },
+      dadu: { name: "Dadu", rel: "Grandfather", color: "#5B7C99" },
+      bruno: { name: "Bruno", rel: "Family dog", color: "#B8844F" },
+      rani: { name: "Auntie Rani", rel: "Storyteller", color: "#E9758B" }
+    };
+
+    const lessons = {
+      teeth: {
+        label: "Brushing teeth", title: "the Sleepy Tooth",
+        bg: "linear-gradient(180deg,#CDE4FA 0%,#F1F7FD 100%)", ground: "#B5D3EC", sun: "#FFD36B", glow: "#FFD36B88",
+        scenes: [
+          (c, h, p) => c + " was nearly asleep when " + h + " peeked into the bathroom and said, “Someone is waiting for you.”",
+          (c, h, p) => "On the shelf sat the Sleepy Tooth, yawning so wide that the whole mirror fogged up.",
+          (c, h, p) => h + " showed " + c + " how to wake it up with a brush, in slow, tiny circles, top and bottom." + (p ? " " + p + " kept watch by the door." : ""),
+          (c, h, p) => "By morning the tooth was wide awake, and " + c + " smiled so brightly that everyone in the house noticed."
+        ],
+        quiz: (c, h) => ({ q: "How did " + c + " wake up the Sleepy Tooth?", o: ["With a loud alarm", "With a brush, in slow tiny circles", "With a glass of juice"], a: 1, scene: 3, why: "Slow, tiny circles, top and bottom." })
+      },
+      dark: {
+        label: "The dark", title: "the Night Window",
+        bg: "linear-gradient(180deg,#16233F 0%,#2A4670 100%)", ground: "#1B2F52", sun: "#F4F1E4", glow: "#F4F1E488",
+        scenes: [
+          (c, h, p) => "When the lights went out, " + c + " held very still and listened to the quiet.",
+          (c, h, p) => h + " did not rush to switch them on. “Come to the window,” said " + h + ". “Let me show you something.”",
+          (c, h, p) => "Outside, a thousand small lights were awake: stars, fireflies and one far-off lamp." + (p ? " " + p + " pressed close, warm and sleepy." : ""),
+          (c, h, p) => "“The dark is only a room with the lights turned down,” said " + h + ", and " + c + " fell asleep counting stars."
+        ],
+        quiz: (c, h) => ({ q: "Where did " + h + " take " + c + " to look at the dark?", o: ["To the window", "To the garden", "To the roof"], a: 0, scene: 1, why: "The window, to see the stars." })
+      },
+      sharing: {
+        label: "Sharing", title: "the Last Mango",
+        bg: "linear-gradient(180deg,#FFD7A8 0%,#FFF1DD 100%)", ground: "#9CCB68", sun: "#FF7A1A", glow: "#FF7A1A66",
+        scenes: [
+          (c, h, p) => "There was one mango left, and " + c + " wanted it very much.",
+          (c, h, p) => h + " did not say who should have it. " + h + " only asked, “What could we do?”",
+          (c, h, p) => c + " looked at the mango for a long time, then took the little knife, with careful hands." + (p ? " " + p + " watched every move." : ""),
+          (c, h, p) => "Two halves, two smiles. " + c + " learned that a shared mango tastes sweeter."
+        ],
+        quiz: (c, h) => ({ q: "What did " + c + " do with the last mango?", o: ["Hid it", "Cut it in two halves to share", "Gave it away without tasting"], a: 1, scene: 3, why: "Two halves, two smiles." })
+      },
+      road: {
+        label: "Road safety", title: "the White Stripes",
+        bg: "linear-gradient(180deg,#BDE9DB 0%,#EFFAF5 100%)", ground: "#6F7F8F", sun: "#FFD36B", glow: "#FFD36B88",
+        scenes: [
+          (c, h, p) => c + " was in a great hurry to reach the ice-cream shop.",
+          (c, h, p) => h + " stopped at the white stripes and held out a hand. “Stripes first, speed later.”",
+          (c, h, p) => "They looked left, then right, then left again, while a patient blue car waited." + (p ? " " + p + " sat down politely at the kerb." : ""),
+          (c, h, p) => c + " crossed with a big wave, and the driver waved back."
+        ],
+        quiz: (c, h) => ({ q: "Which way do you look first and last before crossing?", o: ["Left, right, left", "Right only", "Straight ahead"], a: 0, scene: 2, why: "Left, right, and left again." })
+      },
+      truth: {
+        label: "Telling the truth", title: "the Broken Cup",
+        bg: "linear-gradient(180deg,#F6D7CF 0%,#FFF3EE 100%)", ground: "#C98E76", sun: "#FFFFFF", glow: "#FFFFFF99",
+        scenes: [
+          (c, h, p) => c + " was hiding something behind a back, and it was the broken cup.",
+          (c, h, p) => h + " found the pieces and did not shout. " + h + " only waited.",
+          (c, h, p) => "“I broke it,” said " + c + ", in a very small voice that grew bigger with each word." + (p ? " " + p + " licked a worried hand." : ""),
+          (c, h, p) => "“Thank you for telling me,” said " + h + ". Together they mended the cup, and it held more than tea."
+        ],
+        quiz: (c, h) => ({ q: "What did " + h + " say after " + c + " told the truth?", o: ["“Go to your room.”", "“Thank you for telling me.”", "Nothing at all"], a: 1, scene: 3, why: "“Thank you for telling me.”" })
+      }
+    };
+
+    const peopleL = {
+      hi: { nani: "नानी", mama: "मम्मी", dadu: "दादू", bruno: "ब्रूनो", rani: "रानी आंटी" },
+      te: { nani: "అమ్మమ్మ", mama: "అమ్మ", dadu: "తాతయ్య", bruno: "బ్రూనో", rani: "రాణి ఆంటీ" }
+    };
+    const loc = {
+      hi: {
+        and: " और ",
+        teeth: {
+          title: "नींदू दाँत",
+          scenes: [
+            (c, h, p, g) => c + " " + g("लगभग सो ही गया था", "लगभग सो ही गई थी") + " कि " + h + " ने बाथरूम में झाँककर कहा, “कोई तुम्हारा इंतज़ार कर रहा है।”",
+            () => "शेल्फ़ पर ‘नींदू दाँत’ बैठा था। वह इतनी ज़ोर से जम्हाई ले रहा था कि पूरा शीशा धुँधला हो गया।",
+            (c, h, p) => h + " ने " + c + " को दिखाया कि उस दाँत को ब्रश से कैसे जगाते हैं, धीरे-धीरे, छोटे गोल घेरों में, ऊपर भी और नीचे भी।" + (p ? " " + p + " दरवाज़े पर पहरा देता रहा।" : ""),
+            (c, h, p, g) => "सुबह तक दाँत पूरी तरह जाग चुका था, और " + c + " " + g("इतना खिलकर मुस्कुराया", "इतना खिलकर मुस्कुराई") + " कि घर में सबने देख लिया।"
+          ],
+          quiz: (c, h) => ({ q: c + " ने ‘नींदू दाँत’ को कैसे जगाया?", o: ["ज़ोर के अलार्म से", "ब्रश से, धीरे-धीरे छोटे घेरों में", "जूस के गिलास से"], a: 1, scene: 3, why: "धीरे-धीरे, छोटे घेरों में, ऊपर और नीचे।" })
+        },
+        dark: {
+          title: "रात की खिड़की",
+          scenes: [
+            (c, h, p, g) => "जब बत्ती चली गई, तो " + c + " " + g("चुपचाप बैठा रहा और सन्नाटे को सुनता रहा।", "चुपचाप बैठी रही और सन्नाटे को सुनती रही।"),
+            (c, h, p, g, k) => h + " ने बत्ती जलाने की जल्दी नहीं की। “खिड़की के पास आओ,” " + h + " ने कहा। “मैं तुम्हें कुछ " + k("दिखाता", "दिखाती") + " हूँ।”",
+            (c, h, p) => "बाहर हज़ारों छोटी रोशनियाँ जाग रही थीं: तारे, जुगनू और दूर एक अकेला लैंप।" + (p ? " " + p + " पास सटकर ऊँघ रहा था।" : ""),
+            (c, h, p, g) => "“अँधेरा बस एक कमरा है, जिसकी बत्तियाँ धीमी कर दी गई हैं,” " + h + " ने कहा, और " + c + " तारे गिनते-गिनते " + g("सो गया", "सो गई") + "।"
+          ],
+          quiz: (c, h) => ({ q: h + " " + c + " को अँधेरा दिखाने कहाँ ले गए?", o: ["खिड़की के पास", "बगीचे में", "छत पर"], a: 0, scene: 1, why: "खिड़की के पास, तारे देखने।" })
+        },
+        sharing: {
+          title: "आख़िरी आम",
+          scenes: [
+            (c) => "आम बस एक ही बचा था, और " + c + " को वह बहुत पसंद था।",
+            (c, h) => h + " ने यह नहीं कहा कि आम किसका होगा। बस पूछा, “हम क्या कर सकते हैं?”",
+            (c, h, p, g) => c + " बहुत देर तक आम को " + g("देखता रहा", "देखती रही") + ", फिर सँभलकर छोटा चाकू उठाया।" + (p ? " " + p + " हर हरकत देखता रहा।" : ""),
+            (c) => "दो टुकड़े, दो मुस्कानें। " + c + " ने जाना कि बाँटकर खाया आम ज़्यादा मीठा लगता है।"
+          ],
+          quiz: (c, h) => ({ q: c + " ने आख़िरी आम का क्या किया?", o: ["छिपा दिया", "दो हिस्सों में काटकर बाँटा", "बिना चखे दे दिया"], a: 1, scene: 3, why: "दो टुकड़े, दो मुस्कानें।" })
+        },
+        road: {
+          title: "सफ़ेद पट्टियाँ",
+          scenes: [
+            (c) => c + " को आइसक्रीम की दुकान तक पहुँचने की बहुत जल्दी थी।",
+            (c, h, p, g, k) => h + " सफ़ेद पट्टियों पर " + k("रुके", "रुकीं") + " और हाथ आगे बढ़ाया। “पहले पट्टियाँ, फिर रफ़्तार।”",
+            (c, h, p) => "उन्होंने बाएँ देखा, फिर दाएँ, फिर एक बार बाएँ, जबकि एक सब्र वाली नीली कार इंतज़ार करती रही।" + (p ? " " + p + " सलीके से किनारे बैठ गया।" : ""),
+            (c) => c + " ने हाथ हिलाकर सड़क पार की, और ड्राइवर ने भी हाथ हिलाया।"
+          ],
+          quiz: () => ({ q: "सड़क पार करने से पहले किधर-किधर देखते हैं?", o: ["बाएँ, दाएँ, फिर बाएँ", "सिर्फ़ दाएँ", "सीधा आगे"], a: 0, scene: 2, why: "बाएँ, दाएँ, और फिर एक बार बाएँ।" })
+        },
+        truth: {
+          title: "टूटा कप",
+          scenes: [
+            (c) => c + " ने पीठ के पीछे कुछ छिपा रखा था, और वह टूटा हुआ कप था।",
+            (c, h) => h + " को टुकड़े मिल गए, पर उन्होंने डाँटा नहीं। बस इंतज़ार किया।",
+            (c, h, p) => "“कप मुझसे टूट गया,” " + c + " ने बहुत धीमी आवाज़ में कहा, और हर शब्द के साथ आवाज़ बड़ी होती गई।" + (p ? " " + p + " ने चिंता से हाथ चाटा।" : ""),
+            (c, h) => "“बताने के लिए शुक्रिया,” " + h + " ने कहा। दोनों ने मिलकर कप जोड़ा, और अब वह कप चाय से भी ज़्यादा कुछ सँभाले हुए था।"
+          ],
+          quiz: (c, h) => ({ q: "सच बताने के बाद " + h + " ने क्या कहा?", o: ["“अपने कमरे में जाओ।”", "“बताने के लिए शुक्रिया।”", "कुछ नहीं"], a: 1, scene: 3, why: "“बताने के लिए शुक्रिया।”" })
+        }
+      },
+      te: {
+        and: " మరియు ",
+        teeth: {
+          title: "నిద్రమొహం పన్ను",
+          scenes: [
+            (c, h) => c + " దాదాపు నిద్రలోకి జారుకుంటున్న సమయంలో " + h + " బాత్రూమ్‌లోకి తొంగిచూసి, “నీ కోసం ఎవరో ఎదురు చూస్తున్నారు” అన్నారు.",
+            () => "అరలో కూర్చున్న ‘నిద్రమొహం పన్ను’ ఎంత పెద్దగా ఆవులించిందంటే, అద్దం మొత్తం మసకబారిపోయింది.",
+            (c, h, p) => h + " ఆ పన్నును బ్రష్‌తో ఎలా లేపాలో చూపించారు: నెమ్మదిగా, చిన్న చిన్న వృత్తాలుగా, పైన కూడా కింద కూడా." + (p ? " " + p + " తలుపు దగ్గర కాపలా కాశాడు." : ""),
+            (c, h, p, g) => "ఉదయానికి ఆ పన్ను పూర్తిగా మేల్కొంది. " + c + " " + g("ఎంత మెరిసేలా నవ్వాడంటే", "ఎంత మెరిసేలా నవ్విందంటే") + ", ఇంట్లో అందరూ గమనించారు."
+          ],
+          quiz: () => ({ q: "‘నిద్రమొహం పన్ను’ను మేల్కొలపడానికి ఏం చేయాలి?", o: ["పెద్ద అలారంతో", "బ్రష్‌తో, నెమ్మదిగా చిన్న వృత్తాలుగా", "జ్యూస్ గ్లాసుతో"], a: 1, scene: 3, why: "నెమ్మదిగా, చిన్న వృత్తాలుగా, పైన కింద." })
+        },
+        dark: {
+          title: "రాత్రి కిటికీ",
+          scenes: [
+            (c, h, p, g) => "లైట్లు ఆరిపోగానే " + c + " కదలకుండా " + g("కూర్చున్నాడు", "కూర్చుంది") + ", నిశ్శబ్దాన్ని వింటూ.",
+            (c, h) => h + " లైట్ వేయడానికి తొందరపడలేదు. “కిటికీ దగ్గరకు రా, నీకు ఏదో చూపిస్తాను” అన్నారు.",
+            (c, h, p) => "బయట వేల చిన్న దీపాలు మేల్కొని ఉన్నాయి: నక్షత్రాలు, మిణుగురులు, దూరంగా ఒక్క దీపం." + (p ? " " + p + " వెచ్చగా దగ్గరగా ఒదిగి కూర్చున్నాడు." : ""),
+            (c, h, p, g) => "“చీకటి అంటే లైట్లు తగ్గించిన గది మాత్రమే” అన్నారు " + h + ", " + c + " నక్షత్రాలు లెక్కపెడుతూ " + g("నిద్రపోయాడు", "నిద్రపోయింది") + "."
+          ],
+          quiz: (c, h) => ({ q: h + " చీకటిని చూపించడానికి " + c + "ను ఎక్కడికి తీసుకెళ్లారు?", o: ["కిటికీ దగ్గరకు", "తోటలోకి", "మిద్దె మీదకు"], a: 0, scene: 1, why: "కిటికీ దగ్గరకు, నక్షత్రాలు చూడటానికి." })
+        },
+        sharing: {
+          title: "ఆఖరి మామిడి",
+          scenes: [
+            (c) => "ఒక్క మామిడి పండే మిగిలింది, " + c + "కు అది చాలా కావాలనిపించింది.",
+            (c, h) => h + " ఆ పండు ఎవరిదో చెప్పలేదు. కేవలం, “మనం ఏం చేయగలం?” అని అడిగారు.",
+            (c, h, p, g) => c + " చాలాసేపు ఆ మామిడి పండును చూసి, జాగ్రత్తగా చిన్న కత్తిని " + g("తీసుకున్నాడు", "తీసుకుంది") + "." + (p ? " " + p + " ప్రతి కదలికనూ గమనించాడు." : ""),
+            (c, h, p, g) => "రెండు ముక్కలు, రెండు నవ్వులు. పంచుకున్న మామిడి ఇంకా తియ్యగా ఉంటుందని " + c + " " + g("తెలుసుకున్నాడు", "తెలుసుకుంది") + "."
+          ],
+          quiz: () => ({ q: "ఆఖరి మామిడి పండు ఏమైంది?", o: ["దాచిపెట్టారు", "రెండు ముక్కలు చేసి పంచుకున్నారు", "రుచి చూడకుండానే ఇచ్చేశారు"], a: 1, scene: 3, why: "రెండు ముక్కలు, రెండు నవ్వులు." })
+        },
+        road: {
+          title: "తెల్ల గీతలు",
+          scenes: [
+            (c) => c + "కు ఐస్‌క్రీమ్ షాప్‌కి చేరాలని చాలా తొందరగా ఉంది.",
+            (c, h) => h + " తెల్ల గీతల దగ్గర ఆగి చేయి చాచారు. “ముందు గీతలు, తర్వాతే వేగం.”",
+            (c, h, p) => "వాళ్లు ఎడమ, కుడి, మళ్లీ ఎడమ చూశారు, ఓపికగా ఒక నీలి కారు ఆగి ఉంది." + (p ? " " + p + " మర్యాదగా పక్కన కూర్చున్నాడు." : ""),
+            (c, h, p, g) => c + " చేయి ఊపుతూ రోడ్డు " + g("దాటాడు", "దాటింది") + ", డ్రైవర్ కూడా చేయి ఊపాడు."
+          ],
+          quiz: () => ({ q: "రోడ్డు దాటే ముందు ఏ వైపులు చూడాలి?", o: ["ఎడమ, కుడి, మళ్లీ ఎడమ", "కుడి మాత్రమే", "నేరుగా ముందుకు"], a: 0, scene: 2, why: "ఎడమ, కుడి, మళ్లీ ఎడమ." })
+        },
+        truth: {
+          title: "పగిలిన కప్పు",
+          scenes: [
+            (c, h, p, g) => c + " వెనక్కి ఏదో " + g("దాచాడు", "దాచింది") + ", అది పగిలిన కప్పు.",
+            (c, h) => h + " ముక్కలను చూశారు, కానీ అరవలేదు. కేవలం ఎదురు చూశారు.",
+            (c, h, p, g) => "“నేనే పగలగొట్టాను” అని " + c + " చాలా చిన్న గొంతుతో " + g("అన్నాడు", "అంది") + ", ప్రతి మాటతో ఆ గొంతు పెద్దదైంది." + (p ? " " + p + " ఆందోళనగా చేయి నాకాడు." : ""),
+            (c, h) => "“చెప్పినందుకు థ్యాంక్స్” అన్నారు " + h + ". ఇద్దరూ కలిసి కప్పును అతికించారు, ఇప్పుడు ఆ కప్పులో టీ కంటే ఎక్కువే ఉంది."
+          ],
+          quiz: (c, h) => ({ q: "నిజం చెప్పాక " + h + " ఏమన్నారు?", o: ["“నీ గదికి వెళ్ళు”", "“చెప్పినందుకు థ్యాంక్స్”", "ఏమీ అనలేదు"], a: 1, scene: 3, why: "“చెప్పినందుకు థ్యాంక్స్.”" })
+        }
+      }
+    };
+
+    const L = lessons[b.lessonKey];
+    const c = b.child;
+    const humans = b.cast.filter((id) => id !== "bruno");
+    const helperId = humans[0] || "rani";
+    const h = people[helperId].name;
+    const pet = b.cast.indexOf("bruno") >= 0 ? "Bruno" : "";
+    const lang = b.lang || "en";
+    const LL = lang !== "en" && loc[lang] ? loc[lang][b.lessonKey] : null;
+    const gg = (m, f) => (b.gender === "girl" ? f : m);
+    const hg = (m, f) => (helperId === "dadu" ? m : f);
+    const hN = LL ? peopleL[lang][helperId] : h;
+    const petN = pet ? (LL ? peopleL[lang].bruno : "Bruno") : "";
+    this.curLang = lang;
+    const scenes = LL ? LL.scenes.map((fn) => fn(c, hN, petN, gg, hg)) : L.scenes.map((fn) => fn(c, h, pet));
+    const scene = st.scene;
+    this.curTexts = scenes;
+    this.curLesson = b.lessonKey;
+
+    // stale check
+    const stale = JSON.stringify(this.snap(st)) !== JSON.stringify(b);
+
+    // figures
+    const ids = ["child"].concat(humans.length ? humans : ["rani"]).concat(pet ? ["bruno"] : []);
+    const xsMap = { 1: [50], 2: [38, 62], 3: [27, 50, 73], 4: [20, 40, 60, 80], 5: [16, 33, 50, 67, 84], 6: [14, 28, 42, 58, 72, 86] };
+    const xs = xsMap[ids.length];
+    const shift = [0, -2, 2, 0][scene];
+    const hair = { child: "#2A1E1A", nani: "#D9DDE4", mama: "#2A1E1A", dadu: "#BFC4CC", rani: "#4A2A1C" };
+    const talker = ["child", helperId, helperId, "child"][scene];
+    const figs = ids.map((id, i) => {
+      const x = xs[i] + (i % 2 ? shift : -shift);
+      const isDog = id === "bruno";
+      const isChild = id === "child";
+      const color = isChild ? "#6FE3C1" : people[id].color;
+      const name = isChild ? c : people[id].name;
+      const w = isDog ? 9 : isChild ? 8 : 9;
+      const hh = isDog ? 11 : isChild ? 30 : 44;
+      const talking = st.playing && !isDog && talker === id;
+      const poked = st.poke === id;
+      const sayL = {
+        en: isDog ? ["Woof!", "Woof woof!", "Arf!"] : isChild ? ["Hehe!", "Tell me more!", "Again, again!"] : ["Hello, " + c + "!", "Ready for the story?", "Shall we begin?"],
+        hi: isDog ? ["भौं!", "भौं भौं!", "वूफ़!"] : isChild ? ["हे हे!", "और सुनाओ!", "फिर से, फिर से!"] : ["नमस्ते, " + c + "!", "कहानी सुनोगे?", "शुरू करें?"],
+        te: isDog ? ["భౌ!", "భౌ భౌ!", "హ్హాఫ్!"] : isChild ? ["హేహే!", "ఇంకా చెప్పు!", "మళ్ళీ, మళ్ళీ!"] : ["హలో, " + c + "!", "కథ వింటావా?", "మొదలుపెడదామా?"]
+      }[lang] || [];
+      const sayTxt = poked ? sayL[(st.pokeN || 0) % sayL.length] : "";
+      const tapFn = () => {
+        this.sfx(isDog ? "woof" : "pop");
+        this.setState({ poke: id, pokeN: (st.pokeN || 0) + 1 });
+        clearTimeout(this._pt);
+        this._pt = setTimeout(() => this.setState({ poke: null }), 1700);
+      };
+      const anim = poked
+        ? (((st.pokeN || 0) % 2) ? "hopB" : "hopC") + " 0.7s ease-in-out 2"
+        : st.fresh
+        ? "popin 0.8s cubic-bezier(0.34,1.56,0.64,1) " + (i * 0.14).toFixed(2) + "s both"
+        : st.moving
+        ? "hop 0.55s ease-in-out " + (i * 0.07).toFixed(2) + "s infinite"
+        : "breathe " + (4 + i * 0.5).toFixed(1) + "s ease-in-out -" + (i * 0.9).toFixed(1) + "s infinite";
+      const hc = hair[id] || "#2A1E1A";
+      const armBase = "position:absolute;top:36%;width:15%;height:36%;border-radius:999px;transform-origin:50% 8%;background:linear-gradient(180deg," + color + " 0%," + color + " 76%,#EBC9A8 76%,#EBC9A8 100%);";
+      return {
+        name,
+        aria: (isDog ? "Pet " : "Say hi to ") + name,
+        tap: tapFn,
+        key: (e) => { if (e && (e.key === "Enter" || e.key === " ")) { if (e.preventDefault) e.preventDefault(); tapFn(); } },
+        say: sayTxt,
+        bubble: poked
+          ? "position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;z-index:5;padding:5px 10px;border-radius:12px 12px 12px 2px;background:#FFFFFF;color:#0A1128;border:1.5px solid #0A1128;font-size:12px;font-weight:700;pointer-events:none;animation:bub 1.7s ease both"
+          : "display:none",
+        wrap: "cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:" + x + "%;bottom:21%;width:" + w + "%;height:" + hh + "%;transform:translateX(-50%);transition:left 1.9s cubic-bezier(0.45,0.05,0.25,1)",
+        shadow: "position:absolute;left:-12%;right:-12%;bottom:-3px;height:7px;border-radius:50%;background:rgba(10,17,40,0.22)",
+        inner: "position:absolute;inset:0;transform-origin:50% 100%;animation:" + anim,
+        head: isDog
+          ? "position:absolute;top:0;right:-14%;width:48%;aspect-ratio:1;border-radius:50%;background:" + color
+          : "position:absolute;top:0;left:0;width:100%;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg," + hc + " 0%," + hc + " 30%,#EBC9A8 30%,#EBC9A8 100%)",
+        body: isDog
+          ? "position:absolute;bottom:0;left:0;width:100%;height:62%;border-radius:45%;background:" + color
+          : "position:absolute;bottom:0;left:-10%;width:120%;height:66%;border-radius:55% 55% 6% 6% / 40% 40% 6% 6%;background:" + color + ";box-shadow:inset -5px -6px 0 rgba(10,17,40,0.14)",
+        armL: isDog ? "display:none" : armBase + "left:-21%;animation:" + (st.moving ? "armL 0.55s ease-in-out infinite" : "sway 5s ease-in-out infinite"),
+        armR: isDog ? "display:none" : armBase + "left:106%;animation:" + (talking ? "gesture 1.15s ease-in-out infinite" : st.moving ? "armR 0.55s ease-in-out infinite" : "sway 5.6s ease-in-out -1s infinite"),
+        eyeL: isDog
+          ? "position:absolute;top:30%;left:58%;width:16%;aspect-ratio:1;border-radius:50%;background:#0A1128"
+          : "position:absolute;top:44%;left:27%;width:11%;aspect-ratio:1;border-radius:50%;background:#0A1128",
+        eyeR: isDog
+          ? "display:none"
+          : "position:absolute;top:44%;left:62%;width:11%;aspect-ratio:1;border-radius:50%;background:#0A1128",
+        mouth: isDog
+          ? "display:none"
+          : "position:absolute;left:36%;top:70%;width:28%;height:10%;border-bottom:2px solid #7A3B2E;border-radius:0 0 60% 60%;transform-origin:50% 0;" + (talking ? "animation:talk 0.34s ease-in-out infinite;" : ""),
+        tail: isDog
+          ? "position:absolute;left:-24%;top:30%;width:32%;height:12%;border-radius:999px;transform-origin:100% 50%;background:" + color
+          : "display:none",
+        tag: "position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#0A1128;color:#FFFFFF"
+      };
+    });
+
+    const key = b.lessonKey;
+    const indoor = ["teeth", "dark", "truth"].indexOf(key) >= 0;
+    const hills = { sharing: "#BFE08E", road: "#A9D6C5" };
+    const hillStyle = indoor
+      ? "display:none"
+      : "position:absolute;left:-8%;right:-8%;bottom:17%;height:30%;background:" + hills[key] + ";border-radius:50% 50% 0 0 / 100% 100% 0 0;transform:translateX(" + (-scene * 2.2) + "%);transition:transform 3.2s cubic-bezier(0.35,0.1,0.25,1)";
+    const stars = [];
+    const clouds = indoor ? [] : [0, 1, 2].map((i) => ({
+      st: "position:absolute;left:0;top:" + (8 + i * 11) + "%;width:" + (16 + i * 3) + "%;height:6%;border-radius:999px;background:rgba(255,255,255,0.88);box-shadow:14px -7px 0 1px rgba(255,255,255,0.88),-12px -4px 0 -1px rgba(255,255,255,0.88);animation-duration:" + (70 + i * 45) + "s;animation-delay:-" + (i * 31 + 12) + "s"
+    }));
+    const flies = key === "dark" ? [] : Array.from({ length: 9 }, (_, i) => ({
+      st: "position:absolute;left:" + (6 + i * 10.5) + "%;top:" + (52 + (i * 9) % 30) + "%;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.9);animation:mote " + (7 + (i % 4) * 2) + "s ease-in -" + (i * 1.3).toFixed(1) + "s infinite"
+    }));
+    const tintStyle = "position:absolute;inset:0;pointer-events:none;transition:background-color 3s ease;background-color:" + (key === "dark" ? "rgba(10,17,40,0)" : "rgba(255,160,70," + [0, 0.05, 0.09, 0.14][scene] + ")");
+
+    // ---- scenery that matches each story ----
+    const EASE = "transition:left 3.2s cubic-bezier(0.35,0.1,0.25,1),top 2.8s cubic-bezier(0.4,0,0.2,1),opacity 1s ease,transform 1.2s ease,background-color 1.4s ease;";
+    const K = (l, t, w, h, bg, ex) => ({ st: "position:absolute;left:" + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + "%;background:" + bg + ";" + EASE + (ex || "") });
+    const O = (l, t, w, h, bg, ex, kids) => ({ st: "position:absolute;left:" + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + "%;background:" + bg + ";" + EASE + (ex || ""), kids: kids || [] });
+    const vis = (c) => "opacity:" + (c ? 1 : 0) + ";";
+    const vh = (c) => "visibility:" + (c ? "visible" : "hidden") + ";";
+    const wins = (cols, rows, col) => {
+      const a = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) a.push(K(10 + c * (80 / cols), 8 + r * (84 / rows), 80 / cols - 8, 84 / rows - 7, col));
+      return a;
+    };
+    const props = [];
+    const fprops = [];
+    const push = (o) => props.push(o);
+    const pushF = (o) => fprops.push(o);
+    const SPARK = "clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);";
+
+    if (key === "teeth") {
+      // a bathroom: tiles, towel, mirror that fogs up, shelf, brush and the Sleepy Tooth
+      const eyeH = scene === 1 ? 3 : 11;
+      push(O(0, 40, 100, 40, "#E6F1FA", "background-image:linear-gradient(#C7DBEC 1px,transparent 1px),linear-gradient(90deg,#C7DBEC 1px,transparent 1px);background-size:5% 12.5%;"));
+      push(O(0, 38.6, 100, 1.6, "#9FB9D0"));
+      push(O(6, 15.5, 13, 2, "#7A93AB", "border-radius:2px;"));
+      push(O(8, 17, 9, 26, "#FFB488", "border-radius:2px 2px 0 0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.55) 0 7px,transparent 7px 16px);"));
+      push(O(58, 9, 22, 31, "#9FB4C8", "border-radius:6px;", [
+        K(5, 4, 90, 92, "linear-gradient(135deg,#F2FAFF 0%,#CFE6F7 60%,#EAF6FF 100%)", "border-radius:4px;"),
+        K(5, 4, 90, 92, "#FFFFFF", "border-radius:4px;opacity:" + (scene === 1 ? 0.62 : 0) + ";"),
+        K(18, 10, 10, 60, "rgba(255,255,255,0.75)", "transform:skewX(-20deg);border-radius:2px;")
+      ]));
+      push(O(54, 57, 34, 3, "#8FA7BD", "border-radius:2px;"));
+      push(O(58, 50, 5, 7.2, "#FFB36B", "border-radius:3px 3px 9px 9px;"));
+      push(O(59.9, 39.5, 0.9, 11.5, "#FF7A1A", "border-radius:2px;transform:rotate(7deg);", [K(-60, -26, 220, 28, "#6FE3C1", "border-radius:2px;")]));
+      push(O(69, 45.2, 8, 11.8, "#FFFFFF", "border-radius:45% 45% 40% 40% / 32% 32% 68% 68%;box-shadow:inset -4px -5px 0 rgba(120,150,180,0.22);transform-origin:50% 100%;" + vis(scene >= 1) + (scene === 3 ? "animation:hop 0.9s ease-in-out infinite;" : scene === 1 ? "animation:breathe 2.6s ease-in-out infinite;" : ""), [
+        K(25, 36, 11, eyeH, "#0A1128", "border-radius:50%;"),
+        K(64, 36, 11, eyeH, "#0A1128", "border-radius:50%;"),
+        scene === 1
+          ? K(35, 54, 30, 28, "#7A3B2E", "border-radius:50%;")
+          : scene === 2
+            ? K(35, 57, 30, 12, "transparent", "border-bottom:2px solid #7A3B2E;border-radius:0 0 60% 60%;")
+            : K(28, 54, 44, 22, "transparent", "border-bottom:3px solid #7A3B2E;border-radius:0 0 60% 60%;"),
+        K(12, 58, 14, 10, "rgba(255,140,120,0.55)", "border-radius:50%;" + vis(scene === 3)),
+        K(74, 58, 14, 10, "rgba(255,140,120,0.55)", "border-radius:50%;" + vis(scene === 3))
+      ]));
+      for (let i = 0; i < 5; i++) {
+        push(O(67 + i * 2.6, 44, 1.6, 2.6, "rgba(255,255,255,0.9)", "border-radius:50%;border:1px solid #BFD8EE;" + vh(scene === 2) + "animation:mote " + (2.2 + i * 0.3).toFixed(1) + "s ease-in -" + (i * 0.5).toFixed(1) + "s infinite;"));
+      }
+      [[66.5, 42], [78, 43.5], [72, 39.5]].forEach((p, i) => {
+        push(O(p[0], p[1], 1.4, 2.4, "#FFD36B", SPARK + vh(scene === 3) + "animation:twinkle " + (1.1 + i * 0.3).toFixed(1) + "s ease-in-out infinite;"));
+      });
+    } else if (key === "dark") {
+      // a bedroom at night: the window carries the moon, stars, rooftops and a far-off lamp
+      const wk = [K(4, 3, 92, 94, "linear-gradient(180deg,#07102A 0%,#1E3B6B 100%)", "border-radius:4px 4px 1px 1px;")];
+      for (let i = 0; i < 14; i++) {
+        wk.push(K(8 + ((i * 37) % 84), 6 + ((i * 53) % 50), 2.2, 2.4, "#FFFFFF", "border-radius:50%;animation:twinkle " + (2.4 + (i % 5) * 0.7).toFixed(1) + "s ease-in-out -" + ((i % 7) * 0.5) + "s infinite;"));
+      }
+      wk.push(K([14, 32, 52, 70][scene], [34, 16, 12, 22][scene], 14, 15, "#F4F1E4", "border-radius:50%;box-shadow:0 0 24px rgba(244,241,228,0.55);"));
+      wk.push(K(4, 80, 28, 17, "#0A1630"), K(34, 86, 20, 11, "#0C1A38"), K(58, 78, 38, 19, "#0A1630"), K(78, 70, 6, 10, "#0A1630"));
+      wk.push(K(70, 86, 5, 6, "#FFD36B", "opacity:" + (scene >= 2 ? 1 : 0.2) + ";"));
+      for (let i = 0; i < 5; i++) {
+        wk.push(K(10 + i * 16, 55 + ((i * 9) % 28), 2.4, 2.6, "#FFE98A", "border-radius:50%;box-shadow:0 0 8px 2px rgba(255,233,138,0.7);" + vh(scene >= 2) + "animation:fly " + (5 + (i % 3) * 1.6).toFixed(1) + "s ease-in-out -" + i + "s infinite;"));
+      }
+      wk.push(K(49, 3, 2, 94, "#2B4468"), K(4, 48, 92, 2.5, "#2B4468"));
+      push(O(56, 10, 31, 47, "#2B4468", "border-radius:6px 6px 2px 2px;", wk));
+      push(O(54, 56.5, 35, 3, "#3A557D", "border-radius:2px;"));
+      push(O(50, 6, 7.5, 56, "#7A4558", "border-radius:0 0 10px 10px;", [K(22, 0, 10, 100, "rgba(0,0,0,0.2)"), K(60, 0, 10, 100, "rgba(0,0,0,0.2)")]));
+      push(O(85.5, 6, 7.5, 56, "#7A4558", "border-radius:0 0 10px 10px;", [K(22, 0, 10, 100, "rgba(0,0,0,0.2)"), K(60, 0, 10, 100, "rgba(0,0,0,0.2)")]));
+      push(O(48, 4.6, 45, 1.4, "#C9A24B", "border-radius:2px;"));
+      push(O(10.5, 57, 3.6, 8, "#7E5A44", "border-radius:3px;"));
+      push(O(8, 47, 8.6, 10.5, "#4A5170", "clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);"));
+      push(O(16, 85, 52, 9, "#2E4D7F", "border-radius:50%;"));
+      push(O(60, 82, 24, 13, "rgba(200,220,255,0.13)", "transform:skewX(-30deg);border-radius:4px;opacity:" + [0.4, 0.6, 1, 1][scene] + ";"));
+    } else if (key === "sharing") {
+      // a mango orchard: tree, fence, a wooden table with the last mango, then the knife, then two halves
+      push(O(2, 2, 26, 80, "transparent", "", [
+        K(42, 52, 12, 48, "#7A4A2A", "border-radius:3px;"),
+        K(0, 0, 100, 62, "#4F9B4A", "border-radius:50%;"),
+        K(-6, 22, 62, 40, "#5CAB52", "border-radius:50%;"),
+        K(46, 18, 60, 42, "#468F44", "border-radius:50%;"),
+        K(20, 22, 8, 10, "#FFB43B", "border-radius:50% 50% 55% 55%;"),
+        K(58, 40, 8, 10, "#FFB43B", "border-radius:50% 50% 55% 55%;"),
+        K(36, 52, 8, 10, "#FFA21F", "border-radius:50% 50% 55% 55%;")
+      ]));
+      push(O(62, 58, 36, 9, "transparent", "background-image:repeating-linear-gradient(90deg,#B98B5E 0 1.4%,transparent 1.4% 7%);", [K(0, 25, 100, 10, "#B98B5E"), K(0, 62, 100, 10, "#B98B5E")]));
+      pushF(O(78, 62, 15, 3, "#9A6A45", "border-radius:2px;"));
+      pushF(O(79.5, 65, 1.2, 14, "#7A4F32"));
+      pushF(O(90.8, 65, 1.2, 14, "#7A4F32"));
+      pushF(O(82, 52, 7.5, 14, "rgba(255,211,107,0.4)", "border-radius:50%;animation:sunpulse 3s ease-in-out infinite;" + vh(scene <= 1)));
+      pushF(O(83.8, 55, 4.2, 7.2, "#FFB43B", "border-radius:50% 50% 55% 55% / 45% 45% 55% 55%;box-shadow:inset -3px -4px 0 rgba(200,90,0,0.25);opacity:" + (scene <= 2 ? 1 : 0) + ";", [K(50, -14, 46, 30, "#4F9B4A", "border-radius:0 90% 0 90%;")]));
+      pushF(O(88.7, 50, 0.9, 10, "#C9D3DD", "border-radius:2px;transform-origin:50% 100%;transform:rotate(" + (scene === 2 ? 28 : 70) + "deg);opacity:" + (scene === 2 ? 1 : 0) + ";", [K(-20, 68, 140, 34, "#7A4F32", "border-radius:2px;")]));
+      pushF(O(81.7, 56, 3.6, 6.4, "#FFB43B", "border-radius:50%;opacity:" + (scene === 3 ? 1 : 0) + ";", [K(18, 14, 64, 72, "#FFD36B", "border-radius:50%;"), K(38, 40, 24, 20, "#E8C27A", "border-radius:50%;")]));
+      pushF(O(86.7, 56, 3.6, 6.4, "#FFB43B", "border-radius:50%;opacity:" + (scene === 3 ? 1 : 0) + ";", [K(18, 14, 64, 72, "#FFD36B", "border-radius:50%;"), K(38, 40, 24, 20, "#E8C27A", "border-radius:50%;")]));
+    } else if (key === "road") {
+      // a street: buildings, the ice-cream shop, a crossing light, a pavement, white stripes and a patient blue car
+      push(O(1, 24, 15, 50, "#E8B8A2", "border-radius:2px 2px 0 0;", wins(3, 4, "#FFF3D0")));
+      push(O(17.5, 34, 12, 40, "#9FB7D6", "border-radius:2px 2px 0 0;", wins(2, 3, "#FFF3D0")));
+      push(O(31, 28, 13, 46, "#C7B8E0", "border-radius:2px 2px 0 0;", wins(3, 4, "#FFF3D0")));
+      push(O(66, 26, 29, 48, "#FFD9E3", "border-radius:3px 3px 0 0;", [
+        K(-3, 0, 106, 15, "repeating-linear-gradient(90deg,#FF6F9C 0 12.5%,#FFFFFF 12.5% 25%)", "border-radius:3px 3px 10px 10px;"),
+        K(8, 26, 30, 34, "#CFEAF6", "border-radius:3px;"),
+        K(46, 42, 24, 58, "#8A5A44", "border-radius:3px 3px 0 0;"),
+        K(72, 22, 18, 36, "#E0A862", SPARK ? "clip-path:polygon(0 0,100% 0,50% 100%);" : ""),
+        K(70, 18, 22, 20, "#FF9EBD", "border-radius:50%;")
+      ]));
+      push(O(60.2, 34, 0.9, 45, "#59646F"));
+      push(O(58.4, 26, 4.4, 13, "#2A3340", "border-radius:3px;", [
+        K(26, 12, 48, 24, scene < 3 ? "#FF5A5A" : "#4A2A2E", "border-radius:50%;"),
+        K(26, 60, 48, 24, scene < 3 ? "#1F4A3A" : "#4BE08C", "border-radius:50%;")
+      ]));
+      push(O(0, 73, 100, 7, "#C9D1D8", "", [K(0, 80, 100, 20, "#AEB8C1")]));
+      for (let i = 0; i < 8; i++) push(O(14 + i * 9.2, 83, 5.4, 13, "#FFFFFF", "transform:skewX(-14deg);opacity:0.92;"));
+      push(O([-26, 18, 18, 18][scene], 70.5, 17, 9.5, "#3A6FD8", "border-radius:10px 10px 5px 5px;", [
+        K(20, -48, 56, 56, "#4E86EE", "border-radius:12px 12px 0 0;"),
+        K(26, -38, 20, 38, "#CFEAF6", "border-radius:4px;"),
+        K(50, -38, 20, 38, "#CFEAF6", "border-radius:4px;"),
+        K(12, 62, 19, 48, "#1E2630", "border-radius:50%;"),
+        K(66, 62, 19, 48, "#1E2630", "border-radius:50%;"),
+        K(93, 24, 6, 20, "#FFE98A", "border-radius:3px;")
+      ]));
+    } else {
+      // a kitchen: window, pictures, shelf, table, the shards on the floor, then the mended cup with a gold seam
+      push(O(8, 10, 19, 32, "#B07A6A", "border-radius:4px;", [
+        K(5, 5, 90, 90, "linear-gradient(180deg,#FFF8E8,#FFE9C2)"),
+        K(60, 52, 28, 48, "#8DBE5B", "border-radius:50%;"),
+        K(48, 5, 4, 90, "#B07A6A"),
+        K(5, 48, 90, 4, "#B07A6A")
+      ]));
+      push(O(40, 12, 8, 12, "#E9B8A8", "border:3px solid #B07A6A;border-radius:2px;box-sizing:border-box;"));
+      push(O(50, 16, 6, 9, "#C9DDEB", "border:3px solid #B07A6A;border-radius:2px;box-sizing:border-box;"));
+      push(O(66, 38, 26, 2.5, "#8A5A44", "border-radius:2px;"));
+      push(O(68, 31, 4, 7, "#E9758B", "border-radius:3px;"));
+      push(O(74, 30, 4, 8, "#6FE3C1", "border-radius:3px;"));
+      push(O(80, 32, 4, 6, "#FFD36B", "border-radius:3px;"));
+      push(O(0, 77.6, 100, 2.4, "#A8705A"));
+      push(O(28, 85, 46, 10, "#E2A894", "border-radius:50%;"));
+      pushF(O(70, 60, 26, 3.6, "#8A5A44", "border-radius:2px;"));
+      pushF(O(72, 63.5, 1.6, 15.8, "#6E4533"));
+      pushF(O(92.4, 63.5, 1.6, 15.8, "#6E4533"));
+      pushF(O(80.2, 52.5, 5.6, 8, "#F6F8FC", "border-radius:4px 4px 45% 45%;box-shadow:inset -3px -3px 0 rgba(120,140,170,0.25);" + vis(scene === 3), [
+        K(0, 0, 100, 20, "#B5703A", "border-radius:4px 4px 0 0;"),
+        K(92, 22, 40, 48, "transparent", "border:3px solid #F6F8FC;border-left:none;border-radius:0 50% 50% 0;box-sizing:border-box;"),
+        K(30, 0, 7, 100, "#F2C14E", "transform:rotate(14deg);border-radius:2px;")
+      ]));
+      for (let i = 0; i < 2; i++) pushF(O(81.8 + i * 2.2, 46, 0.9, 5.5, "rgba(255,255,255,0.85)", "border-radius:50%;" + vh(scene === 3) + "animation:mote " + (2.8 + i * 0.7).toFixed(1) + "s ease-in -" + i + "s infinite;"));
+      for (let i = 0; i < 5; i++) pushF(O(45.5 + i * 2.4, 86 + (i % 2) * 2.4, 2.6, 3.4, "#F6F8FC", "clip-path:polygon(0 100%,50% 0,100% 100%);transform:rotate(" + (i * 37 - 40) + "deg);opacity:" + (scene === 1 || scene === 2 ? 1 : 0) + ";"));
+    }
+
+    const camT = "translateX(" + [0, -1.2, 1.2, 0][scene] + "%) scale(" + [1, 1.045, 1.09, 1.03][scene] + ")";
+
+    const sunTop = Math.round(40 - 30 * Math.sin(Math.PI * (scene + 0.5) / 4));
+    const sunStyle = "left:" + (12 + scene * 22) + "%;top:" + sunTop + "%;width:9%;aspect-ratio:1;border-radius:50%;background:" + L.sun + ";box-shadow:0 0 40px " + L.glow + ";transition:left 2.8s cubic-bezier(0.4,0,0.2,1),top 2.8s cubic-bezier(0.4,0,0.2,1)";
+
+    const morals = {
+      teeth: "A tooth that is brushed at night wakes up bright.",
+      dark: "The dark is only a room with the lights turned down.",
+      sharing: "A shared mango tastes sweeter.",
+      road: "Stripes first, speed later.",
+      truth: "Telling the truth mends what is broken."
+    };
+    const moralsL = {
+      hi: { teeth: "रात को ब्रश किया हुआ दाँत सुबह चमकता है।", dark: "अँधेरा बस एक कमरा है जिसकी बत्तियाँ धीमी हैं।", sharing: "बाँटकर खाया आम ज़्यादा मीठा लगता है।", road: "पहले पट्टियाँ, फिर रफ़्तार।", truth: "सच बोलने से टूटी चीज़ें जुड़ जाती हैं।" },
+      te: { teeth: "రాత్రి బ్రష్ చేసిన పన్ను ఉదయం మెరుస్తుంది.", dark: "చీకటి అంటే లైట్లు తగ్గించిన గది మాత్రమే.", sharing: "పంచుకున్న మామిడి ఇంకా తియ్యగా ఉంటుంది.", road: "ముందు గీతలు, తర్వాతే వేగం.", truth: "నిజం చెబితే పగిలినవి కూడా అతుక్కుంటాయి." }
+    };
+    let endTitleV = c + " learned something tonight.";
+    let endMoralV = "“" + morals[key] + "”";
+    let endLineV = st.bed ? "Goodnight, " + c + "." : "Press Replay to watch it again, or change the idea and make a new one.";
+    if (lang === "hi") {
+      endTitleV = c + " ने आज रात कुछ नया सीखा।";
+      endMoralV = "“" + moralsL.hi[key] + "”";
+      endLineV = st.bed ? "शुभ रात्रि, " + c + "।" : "दोबारा देखने के लिए Replay दबाएँ, या नया विचार लिखकर नई कहानी बनाएँ।";
+    } else if (lang === "te") {
+      endTitleV = c + " ఈ రాత్రి కొత్త విషయం " + gg("నేర్చుకున్నాడు", "నేర్చుకుంది") + ".";
+      endMoralV = "“" + moralsL.te[key] + "”";
+      endLineV = st.bed ? "శుభ రాత్రి, " + c + "." : "మళ్లీ చూడటానికి Replay నొక్కండి, లేదా కొత్త ఆలోచనతో మరో కథ చేయండి.";
+    }
+    const bedStyle = "position:absolute;inset:0;pointer-events:none;transition:background-color 1.5s ease;background-color:" + (st.bed ? "rgba(10,17,40,0.5)" : "rgba(10,17,40,0)");
+    const sunStyleF = indoor ? "display:none" : sunStyle;
+    const wList = scenes[scene].split(/\s+/).filter(Boolean);
+    const words = wList.map((t, i) => {
+      const k = st.wordIdx;
+      let col = "#0A1128";
+      let bg = "transparent";
+      if (k >= 0 && k < wList.length) {
+        if (i > k) col = "#8A95B0";
+        else if (i === k) bg = "#FFD9B5";
+      }
+      return { t: t + " ", c: col, bg };
+    });
+    const sChip = (label, key) => {
+      const on = !!st[key];
+      return { label, active: on, bg: on ? "#0A1128" : "transparent", fg: on ? "#FFFFFF" : "#0A1128", pick: () => this.toggleSound(key) };
+    };
+    const mkChip = (label, active, pick) => ({ label, active, bg: active ? "#0A1128" : "transparent", fg: active ? "#FFFFFF" : "#0A1128", border: "#0A1128", pick });
+    const langChips = [["en", "English"], ["te", "తెలుగు"], ["hi", "हिन्दी"]].map((d) => mkChip(d[1], st.lang === d[0], () => {
+      if (this.state.lang === d[0]) return;
+      this.sfx("tick");
+      this.setState({ lang: d[0] });
+      this.timers.push(setTimeout(() => this.generate(), 60));
+    }));
+    const genderChips = [["boy", "Boy"], ["girl", "Girl"]].map((d) => mkChip(d[1], st.gender === d[0], () => {
+      if (this.state.gender === d[0]) return;
+      this.sfx("tick");
+      this.setState({ gender: d[0] });
+      this.timers.push(setTimeout(() => this.generate(), 60));
+    }));
+    const soundChips = [sChip("Music", "music"), sChip("Narration", "narr"), sChip("Effects", "sfxOn"), sChip("Bedtime mode", "bed")];
+
+    // status
+    let statusLabel = "Draft ready";
+    let pillBg = "#D9F6EC", pillFg = "#14503F", pillDot = "#1FA67D";
+    if (st.working) { statusLabel = "Working"; pillBg = "#FFE6D2"; pillFg = "#7A3A0A"; pillDot = "#FF7A1A"; }
+    else if (stale) { statusLabel = "Brief changed since the last draft"; pillBg = "#FFF1C9"; pillFg = "#6B5200"; pillDot = "#D9A400"; }
+
+    const workLabels = ["Writing the script", "Casting your family", "Drawing the scenes"];
+    const steps = workLabels.map((label, i) => {
+      let state = "done";
+      if (st.working) state = i < st.step ? "done" : i === st.step ? "active" : "idle";
+      return {
+        label,
+        bg: state === "done" ? "#D9F6EC" : state === "active" ? "#FFE6D2" : "#EEF2F6",
+        fg: state === "done" ? "#14503F" : state === "active" ? "#7A3A0A" : "#5B6784",
+        dot: state === "done" ? "#1FA67D" : state === "active" ? "#FF7A1A" : "#B9C4D6"
+      };
+    });
+
+    const chip = (active, locked) => ({
+      bg: active ? "#0A1128" : "transparent",
+      fg: active ? "#FFFFFF" : locked ? "#5B6784" : "#0A1128",
+      border: active ? "#0A1128" : locked ? "#B9C4D6" : "#0A1128",
+      line: locked ? "dashed" : "solid"
+    });
+
+    const relChips = ["nani", "mama", "dadu", "bruno"].map((id) => {
+      const locked = !st.perm[id];
+      const active = !locked && !!st.castSel[id];
+      const s = chip(active, locked);
+      return {
+        label: people[id].name + (locked ? " (needs a yes)" : ""),
+        active,
+        bg: s.bg, fg: s.fg, border: s.border, line: s.line,
+        pick: () => {
+          if (!this.state.perm[id]) return;
+          const next = Object.assign({}, this.state.castSel);
+          next[id] = !next[id];
+          this.sfx("tick");
+          this.setState({ castSel: next });
+        }
+      };
+    });
+
+    const lessonChips = Object.keys(lessons).map((k) => {
+      const active = st.lessonKey === k;
+      return {
+        label: lessons[k].label,
+        active,
+        bg: active ? "#0A1128" : "transparent",
+        fg: active ? "#FFFFFF" : "#0A1128",
+        border: "#0A1128",
+        pick: () => { this.sfx("tick"); this.setState({ lessonKey: k }); }
+      };
+    });
+
+    const lenChips = [3, 5, 8].map((n) => {
+      const active = st.length === n;
+      return {
+        label: n + " min",
+        active,
+        bg: active ? "#0A1128" : "transparent",
+        fg: active ? "#FFFFFF" : "#0A1128",
+        border: "#0A1128",
+        pick: () => { this.sfx("tick"); this.setState({ length: n }); }
+      };
+    });
+
+    const segs = [0, 1, 2, 3].map((i) => ({
+      label: "Go to scene " + (i + 1),
+      bg: i <= scene ? "#0A1128" : "#CBD4E1",
+      jump: () => this.jump(i)
+    }));
+
+    const scriptItems = scenes.map((t, i) => ({
+      n: i + 1,
+      t,
+      bg: i === scene ? "#FFF3E7" : "#FFFFFF",
+      border: i === scene ? "#FF7A1A" : "#D3DBE7",
+      bar: i === scene ? "#FF7A1A" : "#D3DBE7",
+      jump: () => this.jump(i)
+    }));
+
+    // voices
+    const naniOk = !!st.perm.nani;
+    const voice = st.bed ? "calm" : st.voice === "nani" && !naniOk ? "warm" : st.voice;
+    this.curVoice = voice;
+    const voiceDefs = [
+      { id: "nani", label: naniOk ? "Nani’s voice" : "Nani’s voice (needs a yes)", locked: !naniOk },
+      { id: "warm", label: "Warm narrator", locked: false },
+      { id: "calm", label: "Calm bedtime narrator", locked: false }
+    ];
+    const voiceChips = voiceDefs.map((v) => {
+      const active = voice === v.id;
+      const s = chip(active, v.locked);
+      return {
+        label: v.label,
+        active,
+        bg: s.bg, fg: s.fg, border: s.border, line: s.line,
+        pick: () => {
+          if (v.locked) return;
+          this.setState({ voice: v.id });
+          this.sfx("tick");
+          this.sample(v.id);
+        }
+      };
+    });
+    const waveColors = { nani: "#FF7A1A", warm: "#0A1128", calm: "#5B7C99" };
+    const waveBars = Array.from({ length: 36 }, (_, i) => ({
+      h: Math.round(25 + 70 * Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.31))),
+      d: "-" + ((i % 9) * 0.13).toFixed(2) + "s"
+    }));
+    const voiceNotes = {
+      nani: "Nani’s own voice would be used only after she says yes. Here, a standard voice stands in for it.",
+      warm: "A warm narrator reads every scene, using your device’s built-in voice.",
+      calm: "A slower, quieter reading, made for the last story of the night."
+    };
+
+    // family
+    const asks = {
+      nani: "Hi Nani, I’m making a bedtime story for " + c + " and would love you to be in it. Is that okay?",
+      mama: "Hi, I’m making a bedtime story for " + c + " and would love you to be in it. Is that okay?",
+      dadu: "Hi Dadu, I’m making a bedtime story for " + c + " and would love you to be in it. Is that okay?",
+      bruno: "Hi, I’m making a bedtime story for " + c + " and would love you to be in it. Is that okay?"
+    };
+    const famCards = ["nani", "mama", "dadu", "bruno"].map((id) => {
+      const on = !!st.perm[id];
+      return {
+        name: people[id].name,
+        rel: people[id].rel,
+        initial: people[id].name.charAt(0),
+        color: people[id].color,
+        on,
+        status: on ? "Said yes" : "Waiting for a yes",
+        statusColor: on ? "#6FE3C1" : "#F2C85B",
+        aria: people[id].name + " has said yes",
+        track: on ? "#1FA67D" : "#4A5778",
+        knob: on ? 28 : 4,
+        toggle: () => {
+          const next = Object.assign({}, this.state.perm);
+          next[id] = !next[id];
+          this.sfx(next[id] ? "on" : "off");
+          this.setState({ perm: next });
+        }
+      };
+    });
+
+    // examples
+    const exDefs = [
+      {
+        title: "Aarav and the Sleepy Tooth", cast: "Aarav and Nani", lesson: "Brushing teeth",
+        set: { child: "Aarav", prompt: "Teach Aarav to brush his teeth before bed, with Nani explaining.", lessonKey: "teeth", castSel: { nani: true, mama: false, dadu: false, bruno: false } },
+        other: "#FF7A1A"
+      },
+      {
+        title: "Meera and the Night Window", cast: "Meera, Mama and Bruno", lesson: "Being brave in the dark",
+        set: { child: "Meera", prompt: "Meera is afraid of the dark since the power cut. Mama can show her the stars.", lessonKey: "dark", castSel: { nani: false, mama: true, dadu: false, bruno: true } },
+        other: "#3A4B7A"
+      },
+      {
+        title: "Rohan and the Broken Cup", cast: "Rohan and Mama", lesson: "Telling the truth",
+        set: { child: "Rohan", prompt: "Rohan broke a cup and hid the pieces. I want him to feel what honesty is like.", lessonKey: "truth", castSel: { nani: false, mama: true, dadu: false, bruno: false } },
+        other: "#3A4B7A"
+      }
+    ];
+    const exCards = exDefs.map((x) => {
+      const lx = lessons[x.set.lessonKey];
+      return {
+        title: x.title,
+        cast: x.cast,
+        lesson: x.lesson,
+        bg: lx.bg,
+        ground: lx.ground,
+        sun: "left:14%;top:14%;width:9%;aspect-ratio:1;border-radius:50%;background:" + lx.sun,
+        other: x.other,
+        open: () => {
+          const next = Object.assign({}, x.set, { perm: Object.assign({}, this.state.perm, { nani: true, mama: true, bruno: true }) });
+          this.sfx("tick");
+          this.setState(next);
+          this.timers.push(setTimeout(() => this.generate(), 60));
+        }
+      };
+    });
+
+    // quiz
+    const qz = LL ? LL.quiz(c, hN, gg, hg) : L.quiz(c, h);
+    const answered = st.quiz !== null;
+    const quizOpts = qz.o.map((t, i) => {
+      let bg = "#16203F", fg = "#FFFFFF", border = "#2A3760";
+      if (answered && i === qz.a) { bg = "#1FA67D"; border = "#1FA67D"; fg = "#04261C"; }
+      else if (answered && i === st.quiz) { bg = "#5A2230"; border = "#E9758B"; }
+      return { t, bg, fg, border, pick: () => { this.setState({ quiz: i }); this.sfx(i === qz.a ? "good" : "bad"); } };
+    });
+    let quizFeedback = "";
+    let fbColor = "#6FE3C1";
+    if (answered) {
+      if (st.quiz === qz.a) quizFeedback = (lang === "hi" ? "सही। " : lang === "te" ? "సరైనది. " : "Right. ") + qz.why;
+      else { quizFeedback = lang === "hi" ? "ठीक नहीं। दृश्य " + (qz.scene + 1) + " फिर से देखिए।" : lang === "te" ? "కాదు. దృశ్యం " + (qz.scene + 1) + " మళ్లీ చూడండి." : "Not quite. Watch scene " + (qz.scene + 1) + " again."; fbColor = "#F2C85B"; }
+    }
+    const stats = [
+      { label: "Brushing teeth", pct: 80 },
+      { label: "Being brave in the dark", pct: 55 },
+      { label: "Sharing", pct: 100 },
+      { label: "Road safety", pct: 35 }
+    ];
+
+    // series board
+    const stageNames = ["Draft", "Script approved", "Ready to watch"];
+    const stageAcc = ["#B9C4D6", "#FF7A1A", "#1FA67D"];
+    const boardCols = stageNames.map((title, s) => {
+      const items = [];
+      st.eps.forEach((e, i) => {
+        if (e.s !== s) return;
+        items.push({
+          t: "Episode " + (i + 1) + ": " + e.t,
+          backOp: s === 0 ? 0.35 : 1,
+          fwdOp: s === 2 ? 0.35 : 1,
+          back: () => {
+            if (s === 0) return;
+            const eps = this.state.eps.map((x, j) => (j === i ? { t: x.t, s: x.s - 1 } : x));
+            this.sfx("tick");
+            this.setState({ eps });
+          },
+          fwd: () => {
+            if (s === 2) return;
+            const eps = this.state.eps.map((x, j) => (j === i ? { t: x.t, s: x.s + 1 } : x));
+            this.sfx("tick");
+            this.setState({ eps });
+          }
+        });
+      });
+      return { title, accent: stageAcc[s], count: items.length, items };
+    });
+
+    const lengthLabel = b.length + " min";
+    const playing = st.playing;
+    const hasHint = helperId === "rani";
+
+    return {
+      pillBg, pillFg, pillDot, statusLabel,
+      prompt: st.prompt,
+      setPrompt: (e) => this.setState({ prompt: e.target.value }),
+      child: st.child,
+      setChild: (e) => this.setState({ child: e.target.value }),
+      relChips, lessonChips, lenChips,
+      age: st.age,
+      ageVal: st.age + " years",
+      setAge: (e) => this.setState({ age: parseInt(e.target.value, 10) || 5 }),
+      genLabel: st.working ? "Working…" : stale ? "Update the story" : "Generate story",
+      genBg: st.working ? "#F2B987" : "#FF7A1A",
+      generate: () => this.generate(),
+
+      stageBg: L.bg, groundBg: L.ground, sunStyle: sunStyleF, figs, props, fprops, stars, clouds, flies, hillStyle, camT, tintStyle,
+      working: st.working,
+      workLabel: workLabels[Math.min(st.step, 2)] + "…",
+      capLabel: scenes[scene],
+      words,
+      soundChips,
+      langChips,
+      genderChips,
+      showGender: st.lang !== "en",
+      bedStyle,
+      hasEnded: st.ended && !st.playing,
+      endTitle: endTitleV,
+      endMoral: endMoralV,
+      endLine: endLineV,
+      testSound: () => this.testSound(),
+      audioMsg: st.audioMsg,
+      vol: st.vol,
+      setVol: (e) => this.setVolume(parseInt(e.target.value, 10) || 0),
+      togglePlay: () => this.togglePlay(),
+      isPlaying: playing,
+      notPlaying: !playing,
+      playLabel: playing ? "Pause" : scene >= 3 ? "Replay" : "Play story",
+      segs,
+      sceneLabel: "Scene " + (scene + 1) + " of 4",
+      steps,
+      hasHint,
+      hintLine: "No relative is in this story, so Auntie Rani helps. Pick someone above to replace her.",
+
+      storyTitle: LL ? c + loc[lang].and + LL.title : c + " and " + L.title,
+      runtimeLabel: lengthLabel,
+      ageLabel: "Ages " + Math.max(3, b.age - 1) + " to " + Math.min(9, b.age + 1),
+      scriptItems,
+      voiceChips,
+      waveBars,
+      waveC: waveColors[voice],
+      wavePS: playing && st.narr ? "running" : "paused",
+      voiceNote: voiceNotes[voice] + (st.voiceName ? " Device voice: " + st.voiceName + "." : "") + (st.voiceName && !/natural|neural|online|premium|enhanced|siri|google/i.test(st.voiceName) ? " For a more natural sound, try another device voice, or open this page in Edge or Chrome." : ""),
+      nextVoice: () => this.nextVoice(),
+
+      askText: asks[st.perm.nani ? "nani" : "dadu"],
+      famCards,
+
+      exCards,
+      quizQ: qz.q,
+      quizOpts,
+      hasFeedback: answered,
+      quizFeedback,
+      fbColor,
+      stats,
+      boardCols
+    };
+  }
+}
+</script>
+</body>
+</html>
